@@ -6,12 +6,20 @@
 
 ---
 
-### Download & Purchase · 다운로드 및 구매
+### Download & Purchase · 원클릭 다운로드 & 구매
 
-- **14-Day Free Trial (macOS & Windows):** [Download Latest Release (v1.0.0)](https://github.com/OKdante/redeck/releases/latest)
-- **Buy ReDeck Pro — $9 One-Time Lifetime License (up to 3 computers):** [Purchase via Polar.sh](https://buy.polar.sh/polar_cl_4RoK3IJfQLdKre9rABz3C4BO05JrQEXybo1IT20G2Ax)
-  - *Includes a 14-day full-featured free trial. Remaining trial days appear on your tablet top bar, with a 1-click **Buy Pro ↗** button in Settings (both disappear automatically once activated). Transfer seats anytime with **[Deactivate]** or the Polar Customer Portal link in your receipt email.*
-  - *14일 무료 체험이 포함되어 있습니다. 체험 기간에는 태블릿 상단 바에 남은 일수가 표시되며, 설정창에서 **Pro 구매 ↗** 버튼으로 바로 결제할 수 있습니다(정식 활성화 시 자동 숨김). 기기 변경 시 **[인증 해제]** 또는 구매 이메일의 Polar 고객 포털 링크로 슬롯을 반환할 수 있습니다.*
+> **내 OS 자동 감지 원클릭 다운로드 페이지 (추천 / Recommended):**  
+> **[https://okdante.github.io/redeck/](https://okdante.github.io/redeck/)**  
+> *(Mac으로 접속하면 macOS용, Windows로 접속하면 Windows용 설치 파일이 자동으로 뜨며 한/영 PDF 매뉴얼이 안에 모두 들어 있습니다.)*
+
+| OS / Option | Direct Download / Link |
+|---|---|
+| **macOS** *(Apple Silicon M1–M4 · macOS 13+)* | **[macOS 다운로드 (.dmg · 한/영 매뉴얼 포함)](https://github.com/OKdante/redeck/releases/latest/download/ReDeck-macOS.dmg)** |
+| **Windows** *(Windows 10/11 · 64-bit)* | **[Windows 다운로드 (.exe · 한/영 매뉴얼 포함)](https://github.com/OKdante/redeck/releases/latest/download/ReDeck-Windows-Setup.exe)** |
+| **Windows Portable** *(무설치 실행판)* | [Windows 포터블 (.exe)](https://github.com/OKdante/redeck/releases/latest/download/ReDeck-Windows-Portable.exe) |
+| **ReDeck Pro** *(\$9 평생 · 최대 3대 컴퓨터)* | **[Polar.sh에서 구매하기 ↗](https://buy.polar.sh/polar_cl_4RoK3IJfQLdKre9rABz3C4BO05JrQEXybo1IT20G2Ax)** |
+
+*각 OS 설치 파일 **1개만** 받으면 앱 + 처음 실행 안내 + 한글/영문 PDF 매뉴얼이 모두 함께 들어 있습니다. 별도 파일 선택이 필요 없습니다!*
 
 ---
 
@@ -39,8 +47,6 @@
 
 ### First-Launch Security Notice · 처음 실행 안내
 
-Because ReDeck v1.0.0 is an independent direct release without a paid App Store / EV code-signing certificate, your OS may show a one-time warning on first launch:
-
 - **macOS (15+ Sequoia / Tahoe recommended):** Drag `ReDeck.app` to `Applications`, then open **System Settings → Privacy & Security → Open Anyway** once *(older macOS 13–14 also supports Right-click → Open)*.
   - 맥에서 처음 실행 시 보안 경고가 뜨면 `ReDeck.app`을 **응용 프로그램** 폴더로 옮긴 뒤, **시스템 설정 → 개인정보 보호 및 보안 → 맨 아래 [그래도 열기]**를 1회 눌러주세요. *(구버전 macOS 13~14는 우클릭 → 열기 가능)*
 - **Windows (Windows 10/11):** Click **More info → Run anyway** on SmartScreen once, and allow **ReDeck** on **Private networks** in Windows Defender Firewall *(switch Wi-Fi from Public to Private if needed)*.
@@ -50,9 +56,10 @@ Because ReDeck v1.0.0 is an independent direct release without a paid App Store 
 
 ### Support & Attribution · 문의 및 출처
 
+- **Official Website:** [https://okdante.github.io/redeck/](https://okdante.github.io/redeck/)
 - **Community Q&A / Feature Requests:** [GitHub Discussions](https://github.com/OKdante/redeck/discussions)
 - **Bug Reports:** [Open an Issue](https://github.com/OKdante/redeck/issues/new)
 - **Email Support:** redeck.support@gmail.com
-- **User Manuals:** Bundled inside the installers and available on the [Releases page](https://github.com/OKdante/redeck/releases/latest) (KR PDF / EN PDF / Bilingual HTML).
+- **All Releases & Checksums:** [GitHub Releases](https://github.com/OKdante/redeck/releases/latest)
 
 *Weather data provided by MET Norway (CC BY 4.0). Optional geolocation by GeoJS / ipwho.is; city search by OpenStreetMap Photon. Provided "AS IS". © 2026 Menbal Studio. All rights reserved.*
