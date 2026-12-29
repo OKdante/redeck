@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReDeck — Liquid Glass Desk Console for Mac &amp; Windows</title>
+  <meta name="description" content="Turn any old iPad, Galaxy Tab, Android tablet, or phone into a wireless Liquid Glass touch control console &amp; AI desk hub for macOS &amp; Windows. 14-day free trial.">
+  <meta property="og:title" content="ReDeck — Old Screens, Reborn as a Pro Desk Console">
+  <meta property="og:description" content="Wireless Action Deck, AI &amp; Hands-Free Voice Hub, Audio Switcher &amp; System Monitor for macOS &amp; Windows. Auto-detects your OS for 1-click download.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://okdante.github.io/redeck/">
+  <meta property="og:image" content="https://okdante.github.io/redeck/assets/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ReDeck — Liquid Glass Desk Console">
+  <meta name="twitter:description" content="Turn any old iPad or Android tablet into a wireless control console for Mac &amp; Windows. Manuals bundled inside every installer.">
+  <meta name="twitter:image" content="https://okdante.github.io/redeck/assets/hero.jpg">
+  <meta name="theme-color" content="#090e19">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d18;
+      --panel: rgba(18, 27, 45, 0.72);
+      --panel-strong: rgba(20, 30, 50, 0.88);
+      --sub: rgba(255, 255, 255, 0.055);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-hi: rgba(255, 255, 255, 0.24);
+      --text: #f3f7ff;
+      --muted: #9eb0cb;
+      --dim: #7386a3;
+      --blue: #38bdf8;
+      --emerald: #34d399;
+      --violet: #a78bfa;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --radius: 22px;
+      --shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 72% 52% at 15% 8%, rgba(28, 126, 178, 0.34), transparent 62%),
+        radial-gradient(ellipse 64% 50% at 86% 12%, rgba(108, 66, 198, 0.32), transparent 62%),
+        radial-gradient(ellipse 60% 48% at 72% 72%, rgba(16, 148, 126, 0.18), transparent 62%),
+        linear-gradient(155deg, #070c16 0%, #0d1527 48%, #070c16 100%);
+      background-attachment: fixed;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Sticky Liquid Glass Navbar */
+    .nav-wrap {
+      position: sticky; top: 0; z-index: 40;
+      padding: 12px 16px 0;
+    }
+    .nav {
+      max-width: 1120px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 9px 14px; border-radius: 18px;
+      background: rgba(12, 18, 32, 0.72);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); }
+    .brand-txt { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-ver {
+      font-size: 10.5px; font-weight: 700; color: var(--blue);
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 7px; border-radius: 999px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+    .nav-links a { text-decoration: none; transition: color 0.15s ease; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .pill-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.08);
+      color: var(--text); text-decoration: none; cursor: pointer; white-space: nowrap;
+      transition: transform 0.14s ease, background 0.14s ease, filter 0.14s ease;
+    }
+    .pill-btn:hover { background: rgba(255, 255, 255, 0.15); }
+    .pill-btn.is-buy {
+      background: linear-gradient(135deg, #34d399, #10b981);
+      color: #032015; border-color: transparent; font-weight: 800;
+      box-shadow: 0 8px 20px -8px rgba(16, 185, 129, 0.6);
+    }
+    .pill-btn.is-buy:hover { filter: brightness(1.06); background: linear-gradient(135deg, #34d399, #10b981); }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 34px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 13px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.13); border: 1px solid rgba(56, 189, 248, 0.34);
+      color: #bae6fd; font-size: 12px; font-weight: 700; margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 auto; max-width: 820px;
+      font-size: clamp(32px, 5.2vw, 54px); font-weight: 900;
+      letter-spacing: -0.03em; line-height: 1.12;
+      background: linear-gradient(180deg, #ffffff 30%, #c6daf7 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-sub {
+      margin: 16px auto 0; max-width: 660px;
+      font-size: clamp(15px, 2vw, 18px); color: var(--muted); line-height: 1.6;
+    }
+
+    /* OS Auto-Detect Download Card */
+    .dl-hub {
+      margin: 26px auto 0; max-width: 680px;
+      padding: 18px 20px; border-radius: 22px;
+      background: var(--panel); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-hi); box-shadow: var(--shadow);
+    }
+    .dl-detect-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 700; color: var(--emerald);
+      margin-bottom: 10px;
+    }
+    .dl-detect-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    .dl-primary-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .btn-dl-main {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 54px; padding: 12px 26px; border-radius: 15px;
+      font-size: 16px; font-weight: 800; letter-spacing: -0.01em;
+      text-decoration: none; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #38bdf8, #3b82f6);
+      color: #041322;
+      box-shadow: 0 14px 32px -10px rgba(56, 189, 248, 0.58);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .btn-dl-main:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .btn-dl-main.is-win {
+      background: linear-gradient(135deg, #60a5fa, #2563eb);
+      color: #f8fafc;
+      box-shadow: 0 14px 32px -10px rgba(59, 130, 246, 0.62);
+    }
+    .btn-dl-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 54px; padding: 12px 20px; border-radius: 15px;
+      font-size: 14.5px; font-weight: 700; text-decoration: none;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border);
+      color: var(--text); cursor: pointer;
+      transition: background 0.14s ease;
+    }
+    .btn-dl-secondary:hover { background: rgba(255, 255, 255, 0.15); }
+    .dl-caption {
+      margin-top: 10px; font-size: 12.5px; color: var(--muted);
+    }
+    .dl-switches {
+      margin-top: 11px; padding-top: 11px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px;
+      font-size: 12px; color: var(--dim);
+    }
+    .dl-switches a, .dl-switches button {
+      color: #cbd5e1; text-decoration: none; font-weight: 600;
+      background: none; border: none; padding: 0; font-size: 12px; cursor: pointer;
+    }
+    .dl-switches a:hover, .dl-switches button:hover { color: var(--blue); text-decoration: underline; }
+    .dl-mobile-note {
+      font-size: 13px; color: #fde68a; background: rgba(251, 191, 36, 0.11);
+      border: 1px solid rgba(251, 191, 36, 0.34); border-radius: 12px;
+      padding: 9px 12px; margin-bottom: 12px; line-height: 1.5;
+    }
+
+    /* Post-click first-launch helper banner */
+    .dl-started-tip {
+      margin-top: 12px; text-align: left;
+      padding: 12px 14px; border-radius: 14px;
+      background: rgba(52, 211, 153, 0.10);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      font-size: 12.5px; color: #d1fae5; line-height: 1.55;
+      display: none;
+    }
+    .dl-started-tip.is-open { display: block; }
+    .dl-started-tip strong { color: #ffffff; }
+    .dl-started-tip ol { margin: 6px 0 0; padding-left: 18px; }
+
+    /* Hero Frame */
+    .hero-frame {
+      margin: 30px auto 0; max-width: 980px;
+      border-radius: 24px; padding: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-hi);
+      box-shadow: 0 36px 90px -24px rgba(0, 0, 0, 0.78);
+    }
+    .hero-frame img {
+      display: block; width: 100%; height: auto; border-radius: 18px;
+    }
+
+    /* Sections */
+    section.block { padding: 54px 0 18px; }
+    .sec-eyebrow {
+      display: inline-block; font-size: 11.5px; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 8px;
+    }
+    .sec-title {
+      margin: 0; font-size: clamp(24px, 3.6vw, 34px);
+      font-weight: 900; letter-spacing: -0.025em; line-height: 1.2;
+    }
+    .sec-sub { margin: 10px 0 0; font-size: 15px; color: var(--muted); max-width: 680px; }
+    .sec-center { text-align: center; }
+    .sec-center .sec-sub { margin-left: auto; margin-right: auto; }
+
+    /* How It Works */
+    .how-grid {
+      margin-top: 24px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; align-items: stretch;
+    }
+    .glass-card {
+      background: var(--panel); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; box-shadow: var(--shadow);
+    }
+    .qr-media { padding: 10px; display: flex; align-items: center; }
+    .qr-media img { width: 100%; height: auto; border-radius: 15px; display: block; }
+    .steps-col { display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+    .step-item {
+      display: flex; gap: 13px; align-items: flex-start;
+      padding: 13px 14px; border-radius: 15px;
+      background: var(--sub); border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .step-num {
+      width: 28px; height: 28px; border-radius: 10px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 900; color: #051322;
+      background: linear-gradient(135deg, #38bdf8, #34d399);
+    }
+    .step-item h3 { margin: 0 0 3px; font-size: 15px; font-weight: 800; }
+    .step-item p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* Bento Features */
+    .feat-grid {
+      margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+    }
+    .feat-card {
+      background: var(--panel); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border); border-radius: 20px; padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .feat-ico {
+      width: 38px; height: 38px; border-radius: 12px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 800;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.3); color: var(--blue);
+    }
+    .feat-ico.is-violet { background: rgba(167, 139, 250, 0.15); border-color: rgba(167, 139, 250, 0.34); color: var(--violet); }
+    .feat-ico.is-emerald { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.34); color: var(--emerald); }
+    .feat-ico.is-amber { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.34); color: var(--amber); }
+    .feat-ico.is-rose { background: rgba(251, 113, 133, 0.14); border-color: rgba(251, 113, 133, 0.34); color: var(--rose); }
+    .feat-card h3 { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.015em; }
+    .feat-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+
+    /* Pricing */
+    .price-grid {
+      margin: 24px auto 0; max-width: 820px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    .price-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 22px;
+      padding: 24px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .price-card.is-pro {
+      background: linear-gradient(155deg, rgba(16, 42, 48, 0.88), rgba(19, 29, 54, 0.88));
+      border-color: rgba(52, 211, 153, 0.5);
+    }
+    .price-tier { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .price-card.is-pro .price-tier { color: var(--emerald); }
+    .price-val { font-size: 38px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; }
+    .price-val small { font-size: 14px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+    .price-list { list-style: none; margin: 4px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: #dbeafe; }
+    .price-list li::before { content: "✓ "; color: var(--emerald); font-weight: 900; }
+    .price-cta { margin-top: auto; width: 100%; }
+
+    /* FAQ */
+    .faq-wrap { margin: 22px auto 0; max-width: 820px; display: flex; flex-direction: column; gap: 10px; }
+    details.faq {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 14px 18px;
+    }
+    details.faq summary {
+      font-size: 14.5px; font-weight: 700; cursor: pointer; list-style: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: "+"; font-size: 19px; color: var(--blue); font-weight: 700; line-height: 1; }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq .faq-a { margin-top: 9px; font-size: 13.5px; color: var(--muted); line-height: 1.62; }
+    details.faq .faq-a strong { color: var(--text); }
+
+    /* Footer */
+    footer {
+      margin-top: 54px; padding: 28px 0 42px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--dim); font-size: 12.5px; text-align: center;
+    }
+    .foot-links {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 12px;
+    }
+    .foot-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .foot-links a:hover { color: var(--text); text-decoration: underline; }
+
+    /* Language Toggle */
+    [data-lang="en"] { display: none !important; }
+    body.is-en [data-lang="ko"] { display: none !important; }
+    body.is-en [data-lang="en"] { display: revert !important; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .how-grid { grid-template-columns: 1fr; }
+      .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .feat-grid, .price-grid { grid-template-columns: 1fr; }
+      .btn-dl-main, .btn-dl-secondary { width: 100%; }
+      .hero { padding-top: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="Primary Navigation">
+      <a class="brand" href="#top">
+        <img src="assets/icon.png" alt="ReDeck icon" width="32" height="32">
+        <span class="brand-txt">ReDeck</span>
+        <span class="brand-ver">v1.0</span>
+      </a>
+      <div class="nav-links">
+        <a href="#how"><span data-lang="ko">연결 방법</span><span data-lang="en">How It Works</span></a>
+        <a href="#features"><span data-lang="ko">기능</span><span data-lang="en">Features</span></a>
+        <a href="#pricing"><span data-lang="ko">가격</span><span data-lang="en">Pricing</span></a>
+        <a href="#faq"><span data-lang="ko">FAQ</span><span data-lang="en">FAQ</span></a>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="pill-btn" id="lang-toggle" aria-label="Toggle language">한국어 / EN</button>
+        <a class="pill-btn is-buy" href="https://buy.polar.sh/polar_cl_4RoK3IJfQLdKre9rABz3C4BO05JrQEXybo1IT20G2Ax" target="_blank" rel="noopener">
+          <span data-lang="ko">Pro 구매 ($9) ↗</span>
+          <span data-lang="en">Buy Pro ($9) ↗</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top" class="container">
+    <!-- Hero + OS Auto-Detect Download Hub -->
+    <section class="hero">
+      <div class="hero-badge">
+        <span data-lang="ko">✦ Mac &amp; Windows 지원 · 태블릿 앱 설치 불필요 · 14일 무료 체험</span>
+        <span data-lang="en">✦ Mac &amp; Windows · Zero App Store Download · 14-Day Free Trial</span>
+      </div>
+      <h1>
+        <span data-lang="ko">서랍 속 구형 태블릿을<br>프로 데스크 컨트롤 콘솔로</span>
+        <span data-lang="en">Old Screens, Reborn as a<br>Pro Desk Control Console</span>
+      </h1>
+      <p class="hero-sub">
+        <span data-lang="ko">방치된 아이패드·갤럭시탭·스마트폰에서 QR 코드만 찍으세요. 10초 만에 <strong>AI 허브 · 핸즈프리 음성 · 액션 덱 · 시스템 모니터링 · 오디오 전환</strong> 콘솔로 재탄생합니다.</span>
+        <span data-lang="en">Scan one QR code on your spare iPad, Galaxy Tab, or phone to turn it into a wireless <strong>Liquid Glass Action Deck, AI Hub, Audio Switcher &amp; System Monitor</strong> in 10 seconds.</span>
+      </p>
+
+      <div class="dl-hub" id="download">
+        <div class="dl-detect-tag" id="dl-detect-tag">
+          <span class="dl-detect-dot" aria-hidden="true"></span>
+          <span id="dl-detect-text">OS 자동 감지 중...</span>
+        </div>
+        <div class="dl-mobile-note" id="dl-mobile-note" style="display:none;"></div>
+        <div class="dl-primary-row" id="dl-primary-row"></div>
+        <div class="dl-caption" id="dl-caption"></div>
+        <div class="dl-switches" id="dl-switches"></div>
+        <div class="dl-started-tip" id="dl-started-tip" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="hero-frame">
+        <img src="assets/hero.jpg" alt="ReDeck Liquid Glass Desk Console running on a tablet next to a desktop monitor" width="1344" height="756" fetchpriority="high">
+      </div>
+    </section>
+
+    <!-- 3-Step Visual Setup -->
+    <section class="block" id="how">
+      <div class="sec-center">
+        <span class="sec-eyebrow">HOW IT WORKS</span>
+        <h2 class="sec-title">
+          <span data-lang="ko">설치부터 연결까지 딱 10초</span>
+          <span data-lang="en">Up and Running in 10 Seconds</span>
+        </h2>
+        <p class="sec-sub">
+          <span data-lang="ko">설치 파일 1개 안에 앱과 한글·영문 PDF 매뉴얼이 모두 들어 있습니다. 태블릿에는 아무것도 설치할 필요가 없습니다.</span>
+          <span data-lang="en">One installer includes the app plus full Korean &amp; English PDF manuals. Nothing to install on your tablet or phone.</span>
+        </p>
+      </div>
+      <div class="how-grid">
+        <div class="glass-card qr-media">
+          <img src="assets/qr.jpg" alt="Scanning ReDeck QR code on a tablet to pair with a computer" width="1344" height="756" loading="lazy" decoding="async">
+        </div>
+        <div class="glass-card steps-col">
+          <div class="step-item">
+            <span class="step-num">1</span>
+            <div>
+              <h3><span data-lang="ko">컴퓨터에 ReDeck 설치</span><span data-lang="en">Install on Mac or Windows</span></h3>
+              <p><span data-lang="ko">위 버튼으로 내 OS용 설치 파일 1개만 받아 실행하세요. (한/영 PDF 매뉴얼 자동 포함)</span><span data-lang="en">Click the button above for your OS — one download includes the app and full PDF manuals.</span></p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <div>
+              <h3><span data-lang="ko">태블릿 카메라로 QR 스캔</span><span data-lang="en">Scan QR with Your Tablet</span></h3>
+              <p><span data-lang="ko">같은 Wi-Fi에서 QR을 찍고 컴퓨터에서 <strong>[승인]</strong>을 누르면 즉시 안전하게 페어링됩니다.</span><span data-lang="en">Scan on the same Wi-Fi and click <strong>[Approve]</strong> on your computer — instant secure pairing.</span></p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <div>
+              <h3><span data-lang="ko">전체화면 앱처럼 바로 사용</span><span data-lang="en">Use Fullscreen Like a Native App</span></h3>
+              <p><span data-lang="ko">iPad는 공유 → <strong>홈 화면에 추가</strong>, Android는 <strong>[앱 설치]</strong> 1탭으로 주소창 없이 꽉 채워집니다.</span><span data-lang="en">Add to Home Screen on iPad or tap <strong>[Install]</strong> on Android for borderless fullscreen control.</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Card Bento Feature Showcase -->
+    <section class="block" id="features">
+      <div class="sec-center">
+        <span class="sec-eyebrow">FEATURES</span>
+        <h2 class="sec-title">
+          <span data-lang="ko">책상 위에서 필요한 모든 컨트롤을 한 화면에</span>
+          <span data-lang="en">Everything You Need on Your Desk, One Tap Away</span>
+        </h2>
+      </div>
+      <div class="feat-grid">
+        <article class="feat-card">
+          <span class="feat-ico is-violet" aria-hidden="true">✦</span>
+          <h3><span data-lang="ko">ReDeck AI &amp; 핸즈프리 음성</span><span data-lang="en">ReDeck AI &amp; Hands-Free Voice</span></h3>
+          <p><span data-lang="ko">API 키 없이 기존 ChatGPT·Claude·Perplexity·Gemini로 3줄 요약, 15개 언어 번역, 화면 AI를 바로 실행합니다. 말을 멈추면 2.2초 뒤 자동 전송되는 음성 명령과 선택형 직통 API·로컬 Ollama까지 지원합니다.</span><span data-lang="en">Use your logged-in ChatGPT, Claude, Perplexity, or Gemini with zero API keys — Summarize, 15-lang Translate, Screen AI, and 2.2s silence auto-submit voice. Optional BYOK API &amp; local Ollama included.</span></p>
+        </article>
+        <article class="feat-card">
+          <span class="feat-ico" aria-hidden="true">⊞</span>
+          <h3><span data-lang="ko">액션 덱 · 3가지 스타일 · 4종 프리셋</span><span data-lang="en">Action Deck · 3 Styles · 4 Presets</span></h3>
+          <p><span data-lang="ko">일반·오디오 프로듀서·개발자·영상 크리에이터 프리셋과 에칭·콘솔 LED·도트 매트릭스 스타일을 전환하고, 앱·웹사이트·단축키를 <code>+ 추가</code>·<code>편집</code>으로 자유롭게 배치하세요.</span><span data-lang="en">Switch between General, Audio, Developer &amp; Creator presets plus Etched, Console LED &amp; Dot Matrix themes. Add, reorder, and customize apps, URLs, folders &amp; shortcuts live.</span></p>
+        </article>
+        <article class="feat-card">
+          <span class="feat-ico is-rose" aria-hidden="true">♫</span>
+          <h3><span data-lang="ko">오디오 전환 · DDC/CI · 미디어</span><span data-lang="en">Audio Switcher · DDC/CI · Media</span></h3>
+          <p><span data-lang="ko">스피커와 오디오 인터페이스를 원터치로 전환하고, Apple Silicon 외장 모니터(DDC/CI) 볼륨 조절과 Apple Music·Spotify·YouTube Music·VLC 재생 컨트롤을 즉시 조작합니다.</span><span data-lang="en">Swap speakers and audio interfaces in one tap, adjust volume (including Apple Silicon external monitor DDC/CI), and control Apple Music, Spotify, YouTube Music &amp; VLC.</span></p>
+        </article>
+        <article class="feat-card">
+          <span class="feat-ico is-emerald" aria-hidden="true">◎</span>
+          <h3><span data-lang="ko">실시간 시스템 모니터링 (2~6 위젯)</span><span data-lang="en">Live System Telemetry (2–6 Widgets)</span></h3>
+          <p><span data-lang="ko">CPU·RAM(원터치 정리)·네트워크 속도·SSD·상위 프로세스·전원·부하·가동시간 중 원하는 2~6개 위젯을 고르고, 상세 그래프 탭에서 병목 앱을 바로 찾으세요.</span><span data-lang="en">Pick 2–6 widgets from CPU, RAM (1-tap clean), Network, SSD, Top Processes, Power, Load &amp; Uptime — plus full live sparkline graphs in the System tab.</span></p>
+        </article>
+        <article class="feat-card">
+          <span class="feat-ico is-amber" aria-hidden="true">▦</span>
+          <h3><span data-lang="ko">캘린더·할일 · 클립보드 · 메모장</span><span data-lang="en">Calendar, Clipboard &amp; Scratchpad</span></h3>
+          <p><span data-lang="ko">날짜별 할일 관리(중요 별표·완료 정리), PC/Mac↔태블릿 양방향 클립보드 전송, 자동 저장 스크래치패드, 실시간 날씨와 러닝 복장 추천까지 한 번에 담았습니다.</span><span data-lang="en">Monthly Calendar &amp; To-Do sync, two-way PC/Mac ↔ tablet clipboard bridge, auto-saved scratchpad, and live MET Norway weather with running gear advice.</span></p>
+        </article>
+        <article class="feat-card">
+          <span class="feat-ico" aria-hidden="true">◆</span>
+          <h3><span data-lang="ko">100% 로컬 보안 &amp; 프라이버시</span><span data-lang="en">100% Local-First Privacy</span></h3>
+          <p><span data-lang="ko">모든 제어·메모·클립보드는 집 안 Wi-Fi/USB 안에서만 통신하며 개발자 중계 서버가 없습니다. QR·6자리 PIN·5회 실패 잠금·HMAC 서명으로 안전하게 보호됩니다.</span><span data-lang="en">Every control, note, and clipboard call stays strictly on your local LAN/USB — zero developer relay servers, zero ads, zero telemetry. Protected by QR/PIN &amp; 5-try lockout.</span></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="block" id="pricing">
+      <div class="sec-center">
+        <span class="sec-eyebrow">PRICING</span>
+        <h2 class="sec-title">
+          <span data-lang="ko">구독 없는 단순한 가격</span>
+          <span data-lang="en">Simple, Subscription-Free Pricing</span>
+        </h2>
+        <p class="sec-sub">
+          <span data-lang="ko">먼저 14일간 모든 기능을 무료로 충분히 써보신 뒤, 마음에 드실 때 한 번만 결제하세요.</span>
+          <span data-lang="en">Try every single feature free for 14 days. Pay once if you love it — no recurring fees ever.</span>
+        </p>
+      </div>
+      <div class="price-grid">
+        <div class="price-card">
+          <span class="price-tier"><span data-lang="ko">무료 체험</span><span data-lang="en">Free Trial</span></span>
+          <div class="price-val">$0 <small><span data-lang="ko">/ 14일간 전체 기능</span><span data-lang="en">/ 14 days full access</span></small></div>
+          <ul class="price-list">
+            <li><span data-lang="ko">카드 등록 없이 즉시 설치·사용</span><span data-lang="en">No credit card required</span></li>
+            <li><span data-lang="ko">macOS &amp; Windows 설치 파일 + PDF 매뉴얼</span><span data-lang="en">macOS &amp; Windows installers + PDF manuals</span></li>
+            <li><span data-lang="ko">AI · 음성 · 액션 덱 · 모니터링 전체 체험</span><span data-lang="en">Full AI, Voice, Deck &amp; Telemetry access</span></li>
+            <li><span data-lang="ko">태블릿 상단 바에 남은 일수 표시</span><span data-lang="en">Remaining days shown clearly on tablet</span></li>
+          </ul>
+          <a class="pill-btn price-cta" href="#download" style="min-height:46px;font-size:14px;">
+            <span data-lang="ko">↑ 내 OS용 무료 체험 받기</span>
+            <span data-lang="en">↑ Download Free Trial</span>
+          </a>
+        </div>
+        <div class="price-card is-pro">
+          <span class="price-tier"><span data-lang="ko">ReDeck Pro · 평생 소장</span><span data-lang="en">ReDeck Pro · Lifetime</span></span>
+          <div class="price-val">$9 <small><span data-lang="ko">/ 1회 결제 · 구독 없음</span><span data-lang="en">/ one-time payment</span></small></div>
+          <ul class="price-list">
+            <li><span data-lang="ko">키 1개로 <strong>최대 3대 컴퓨터</strong> 등록</span><span data-lang="en">Activate on up to <strong>3 computers</strong> per key</span></li>
+            <li><span data-lang="ko">[인증 해제] 및 고객 포털로 언제든 기기 이전</span><span data-lang="en">Easy seat transfer via [Deactivate] or portal</span></li>
+            <li><span data-lang="ko">체험 배지 &amp; 구매 버튼 자동 숨김</span><span data-lang="en">Trial pill &amp; buy buttons auto-hide cleanly</span></li>
+            <li><span data-lang="ko">안전한 Polar.sh 결제 · 영수증/세금 자동 처리</span><span data-lang="en">Secure checkout &amp; invoicing via Polar.sh</span></li>
+          </ul>
+          <a class="pill-btn is-buy price-cta" href="https://buy.polar.sh/polar_cl_4RoK3IJfQLdKre9rABz3C4BO05JrQEXybo1IT20G2Ax" target="_blank" rel="noopener" style="min-height:46px;font-size:14px;">
+            <span data-lang="ko">ReDeck Pro 구매하기 ↗</span>
+            <span data-lang="en">Buy ReDeck Pro ($9) ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="block" id="faq">
+      <div class="sec-center">
+        <span class="sec-eyebrow">FAQ</span>
+        <h2 class="sec-title">
+          <span data-lang="ko">자주 묻는 질문</span>
+          <span data-lang="en">Frequently Asked Questions</span>
+        </h2>
+      </div>
+      <div class="faq-wrap">
+        <details class="faq" open>
+          <summary><span data-lang="ko">설치 파일 1개만 받으면 매뉴얼도 같이 오나요?</span><span data-lang="en">Are the manuals included in the installer?</span></summary>
+          <div class="faq-a">
+            <span data-lang="ko">네! <strong>ReDeck-macOS.dmg</strong> 안에는 앱·첫 실행 안내·한/영 PDF 매뉴얼 2종·라이선스 고지가 모두 들어 있고, <strong>ReDeck-Windows-Setup.exe</strong>를 설치하면 앱과 한/영 PDF·HTML 매뉴얼이 함께 설치되며 시작 메뉴 바로가기까지 자동 생성됩니다.</span>
+            <span data-lang="en">Yes! <strong>ReDeck-macOS.dmg</strong> bundles the app, Read Me guide, both KR/EN PDF manuals, and notices. <strong>ReDeck-Windows-Setup.exe</strong> installs the app plus KR/EN PDF &amp; HTML manuals with Start Menu shortcuts.</span>
+          </div>
+        </details>
+        <details class="faq">
+          <summary><span data-lang="ko">지원 OS 사양은 어떻게 되나요? (Intel Mac 지원 여부)</span><span data-lang="en">Which operating systems and devices are supported?</span></summary>
+          <div class="faq-a">
+            <span data-lang="ko"><strong>macOS:</strong> macOS 13 이상 <strong>Apple Silicon (M1~M4) 전용</strong>입니다 (Intel Mac 미지원). <strong>Windows:</strong> Windows 10/11 (64-bit). <strong>태블릿/폰:</strong> iOS/iPadOS 14+ 또는 Android 9+ Safari/Chrome 기기 전체.</span>
+            <span data-lang="en"><strong>macOS:</strong> macOS 13+ on <strong>Apple Silicon (M1–M4) only</strong> (Intel Macs not supported). <strong>Windows:</strong> Windows 10/11 (64-bit). <strong>Tablets/Phones:</strong> iOS/iPadOS 14+ or Android 9+ via Safari/Chrome.</span>
+          </div>
+        </details>
+        <details class="faq">
+          <summary><span data-lang="ko">처음 실행할 때 OS 보안 경고가 떠요. 안전한가요?</span><span data-lang="en">Why do I see a one-time OS security warning on first launch?</span></summary>
+          <div class="faq-a">
+            <span data-lang="ko">유료 앱스토어/EV 코드 서명 전 초기 인디 출시 버전이라 1회 표시됩니다. <strong>macOS 15+:</strong> <em>응용 프로그램</em>으로 드래그 후 <strong>시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기</strong> 1회 클릭. <strong>Windows:</strong> SmartScreen에서 <strong>추가 정보 → 실행</strong> 후 방화벽 <strong>개인 네트워크 허용</strong>.</span>
+            <span data-lang="en">ReDeck v1.0 ships directly prior to paid EV/Apple notarization. <strong>macOS 15+:</strong> Drag to Applications, then open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> once. <strong>Windows:</strong> Click <strong>More info → Run anyway</strong> and allow Private networks in Firewall.</span>
+          </div>
+        </details>
+        <details class="faq">
+          <summary><span data-lang="ko">ReDeck AI를 쓰면 추가 API 요금이 나가나요? 음성은 어떻게 동작하나요?</span><span data-lang="en">Does ReDeck AI cost extra? How does voice input work?</span></summary>
+          <div class="faq-a">
+            <span data-lang="ko">기본 웹 모드(ChatGPT/Claude/Perplexity/Gemini)와 로컬 Ollama는 <strong>추가 비용 0원</strong>입니다. 핸즈프리 음성은 <strong>컴퓨터 마이크</strong>를 사용하며, 마이크가 없는 데스크톱이나 한국어 Windows 환경에서는 태블릿 키보드 받아쓰기(🎙)를 사용하실 수 있습니다.</span>
+            <span data-lang="en">Default Web Mode and local Ollama cost <strong>$0 extra</strong>. Hands-free Voice uses your <strong>computer's microphone</strong>; desktops without a mic (or Korean Windows PCs) can use tablet keyboard Dictation (🎙).</span>
+          </div>
+        </details>
+        <details class="faq">
+          <summary><span data-lang="ko">컴퓨터를 바꾸거나 포맷하면 라이선스를 옮길 수 있나요?</span><span data-lang="en">Can I move my Pro license to another computer?</span></summary>
+          <div class="faq-a">
+            <span data-lang="ko">물론입니다! 키 1개로 최대 <strong>3대 컴퓨터</strong>에서 사용 가능하며, 온라인 상태에서 <strong>[인증 해제]</strong>를 누르면 슬롯이 즉시 반환됩니다. 포맷·분실 시에도 구매 영수증 이메일의 <strong>Polar 고객 포털</strong> 링크에서 직접 기기 슬롯을 해제할 수 있습니다.</span>
+            <span data-lang="en">Yes! Each key activates up to <strong>3 computers</strong>. Click <strong>[Deactivate]</strong> while online to release a seat, or manage/deactivate devices anytime via the <strong>Polar Customer Portal</strong> link in your receipt email.</span>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <div class="foot-links">
+        <a href="https://github.com/OKdante/redeck/releases/latest/download/ReDeck_User_Manual_KR.pdf">한국어 PDF 매뉴얼</a>
+        <a href="https://github.com/OKdante/redeck/releases/latest/download/ReDeck_User_Manual_EN.pdf">English PDF Manual</a>
+        <a href="https://github.com/OKdante/redeck/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
+        <a href="https://github.com/OKdante/redeck/discussions" target="_blank" rel="noopener">Support / Q&amp;A</a>
+        <a href="mailto:redeck.support@gmail.com">redeck.support@gmail.com</a>
+      </div>
+      <div>Weather data: MET Norway (CC BY 4.0) · Geolocation: GeoJS / ipwho.is · City lookup: OpenStreetMap Photon</div>
+      <div style="margin-top:4px;">© 2026 Menbal Studio. All rights reserved. Third-party trademarks belong to their respective owners.</div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var MAC_URL = "https://github.com/OKdante/redeck/releases/latest/download/ReDeck-macOS.dmg";
+      var WIN_URL = "https://github.com/OKdante/redeck/releases/latest/download/ReDeck-Windows-Setup.exe";
+      var WIN_PORTABLE_URL = "https://github.com/OKdante/redeck/releases/latest/download/ReDeck-Windows-Portable.exe";
+      var ALL_RELEASES_URL = "https://github.com/OKdante/redeck/releases/latest";
+
+      var APPLE_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-.99 2.96 1.07.08 2.15-.52 2.81-1.33z"/></svg>';
+      var WIN_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5L10.6 4.4V11.4H3V5.5ZM11.7 4.2L21 2.8V11.4H11.7V4.2ZM3 12.5H10.6V19.6L3 18.5V12.5ZM11.7 12.5H21V21.2L11.7 19.8V12.5Z"/></svg>';
+
+      function detectOS() {
+        try {
+          var p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+          var ua = navigator.userAgent || "";
+          var pl = (p + " " + ua).toLowerCase();
+          var isTouchMac = /mac/.test(p.toLowerCase()) && navigator.maxTouchPoints > 1;
+          if (/iphone|ipad|ipod|android/.test(pl) || isTouchMac) return "mobile";
+          if (/win/.test(p.toLowerCase()) || /windows/.test(ua.toLowerCase())) return "windows";
+          if (/mac/.test(p.toLowerCase()) || /macintosh|mac os x/.test(ua.toLowerCase())) return "mac";
+        } catch (e) {}
+        return "other";
+      }
+
+      var os = detectOS();
+      var lang = "ko";
+      try {
+        var q = new URLSearchParams(window.location.search).get("lang");
+        var saved = localStorage.getItem("redeck_site_lang");
+        if (q === "en" || q === "ko") lang = q;
+        else if (saved === "en" || saved === "ko") lang = saved;
+        else lang = (navigator.language || "").toLowerCase().indexOf("ko") === 0 ? "ko" : "en";
+      } catch (e) {}
+
+      function showStartedTip(targetOs) {
+        var tip = document.getElementById("dl-started-tip");
+        if (!tip) return;
+        if (targetOs === "mac") {
+          tip.innerHTML = lang === "en"
+            ? "<strong>Download started!</strong> Next steps on macOS:<ol><li>Open <strong>ReDeck-macOS.dmg</strong> and drag <strong>ReDeck.app</strong> to <strong>Applications</strong>.</li><li>If prompted on first launch, open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> once. <em>(KR/EN PDF manuals are inside the DMG!)</em></li></ol>"
+            : "<strong>다운로드가 시작되었습니다!</strong> 처음 실행 2단계:<ol><li><strong>ReDeck-macOS.dmg</strong>를 열고 <strong>ReDeck.app</strong>을 <strong>응용 프로그램</strong> 폴더로 드래그하세요.</li><li>보안 경고가 뜨면 <strong>시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기</strong>를 1회 눌러주세요. <em>(한/영 PDF 매뉴얼이 DMG 안에 함께 들어 있습니다!)</em></li></ol>";
+        } else {
+          tip.innerHTML = lang === "en"
+            ? "<strong>Download started!</strong> Next steps on Windows:<ol><li>Run <strong>ReDeck-Windows-Setup.exe</strong> — if SmartScreen appears, click <strong>More info → Run anyway</strong>.</li><li>Allow <strong>ReDeck</strong> on <strong>Private networks</strong> in Windows Firewall. <em>(KR/EN PDF manuals install automatically!)</em></li></ol>"
+            : "<strong>다운로드가 시작되었습니다!</strong> 처음 실행 2단계:<ol><li><strong>ReDeck-Windows-Setup.exe</strong> 실행 → SmartScreen 안내가 뜨면 <strong>추가 정보 → 실행</strong> 클릭.</li><li>방화벽 팝업에서 <strong>개인 네트워크 허용</strong>을 체크하세요. <em>(한/영 PDF 매뉴얼이 시작 메뉴에 함께 설치됩니다!)</em></li></ol>";
+        }
+        tip.classList.add("is-open");
+      }
+
+      function renderDownloadHub() {
+        var tag = document.getElementById("dl-detect-text");
+        var mob = document.getElementById("dl-mobile-note");
+        var row = document.getElementById("dl-primary-row");
+        var cap = document.getElementById("dl-caption");
+        var sw = document.getElementById("dl-switches");
+        var isEn = lang === "en";
+
+        mob.style.display = "none";
+        row.innerHTML = "";
+        sw.innerHTML = "";
+
+        if (os === "mac") {
+          tag.textContent = isEn ? "Detected macOS · Direct 1-Click Installer" : "macOS 감지됨 · 맥 전용 설치 파일 바로 받기";
+          row.innerHTML = '<a class="btn-dl-main" data-dl="mac" href="' + MAC_URL + '">' + APPLE_SVG + '<span>' + (isEn ? "Download for macOS (Manuals Included)" : "macOS 무료 다운로드 (매뉴얼 포함)") + '</span></a>';
+          cap.textContent = isEn
+            ? "Apple Silicon (M1–M4) · macOS 13+ · ReDeck.app + KR/EN PDF Manuals bundled · 24 MB"
+            : "Apple Silicon (M1~M4) 전용 · macOS 13+ · ReDeck.app + 한/영 PDF 매뉴얼 동봉 · 24MB";
+          sw.innerHTML =
+            '<a data-dl="win" href="' + WIN_URL + '">' + (isEn ? "Windows Installer (.exe)" : "Windows용 받기 (.exe)") + '</a>' +
+            '<a data-dl="win" href="' + WIN_PORTABLE_URL + '">' + (isEn ? "Windows Portable" : "Windows 포터블") + '</a>' +
+            '<a href="' + ALL_RELEASES_URL + '" target="_blank" rel="noopener">' + (isEn ? "All files &amp; SHA-256 ↗" : "전체 파일 · 체크섬 ↗") + '</a>';
+        } else if (os === "windows") {
+          tag.textContent = isEn ? "Detected Windows · Direct 1-Click Installer" : "Windows 감지됨 · 윈도우 전용 설치 파일 바로 받기";
+          row.innerHTML = '<a class="btn-dl-main is-win" data-dl="win" href="' + WIN_URL + '">' + WIN_SVG + '<span>' + (isEn ? "Download for Windows (Manuals Included)" : "Windows 무료 다운로드 (매뉴얼 포함)") + '</span></a>';
+          cap.textContent = isEn
+            ? "Windows 10 / 11 (64-bit) · Setup + KR/EN PDF & HTML Manuals included · 11 MB"
+            : "Windows 10 / 11 (64-bit) · 설치 시 한/영 PDF·HTML 매뉴얼 자동 포함 · 11MB";
+          sw.innerHTML =
+            '<a data-dl="mac" href="' + MAC_URL + '">' + (isEn ? "macOS Installer (.dmg)" : "macOS용 받기 (.dmg)") + '</a>' +
+            '<a data-dl="win" href="' + WIN_PORTABLE_URL + '">' + (isEn ? "Portable (.exe)" : "무설치 포터블 (.exe)") + '</a>' +
+            '<a href="' + ALL_RELEASES_URL + '" target="_blank" rel="noopener">' + (isEn ? "All files &amp; SHA-256 ↗" : "전체 파일 · 체크섬 ↗") + '</a>';
+        } else if (os === "mobile") {
+          tag.textContent = isEn ? "Mobile / Tablet Detected" : "모바일 / 태블릿 접속 감지됨";
+          mob.style.display = "block";
+          mob.innerHTML = isEn
+            ? "No app needed on your tablet/phone! Open this link on your <strong>Mac or Windows computer</strong> first, then scan the QR code."
+            : "태블릿·폰에는 앱을 설치하지 않아도 됩니다! 먼저 <strong>Mac 또는 Windows 컴퓨터</strong>에서 아래 주소를 열어 설치한 뒤 QR 코드를 찍어주세요.";
+          row.innerHTML =
+            '<button type="button" class="btn-dl-main" id="btn-copy-site">' + (isEn ? "Copy Download Link for Computer" : "컴퓨터용 다운로드 링크 복사") + '</button>';
+          cap.textContent = isEn
+            ? "Supports iPad / iPhone (iOS 14+) and Galaxy Tab / Android (Android 9+)"
+            : "iPad · iPhone (iOS 14+) 및 갤럭시탭 · 안드로이드 (Android 9+) 전체 지원";
+          sw.innerHTML =
+            '<a data-dl="mac" href="' + MAC_URL + '">macOS (.dmg)</a>' +
+            '<a data-dl="win" href="' + WIN_URL + '">Windows (.exe)</a>' +
+            '<a href="' + ALL_RELEASES_URL + '" target="_blank" rel="noopener">' + (isEn ? "All files ↗" : "전체 파일 ↗") + '</a>';
+          var cbtn = document.getElementById("btn-copy-site");
+          if (cbtn) {
+            cbtn.addEventListener("click", function () {
+              var url = "https://okdante.github.io/redeck/";
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(function () {
+                  cbtn.textContent = isEn ? "Copied! Send to your computer ✓" : "복사됨! 컴퓨터로 보내 열어주세요 ✓";
+                }).catch(function () {
+                  cbtn.textContent = url;
+                });
+              } else {
+                cbtn.textContent = url;
+              }
+            });
+          }
+        } else {
+          tag.textContent = isEn ? "Choose Your Computer OS" : "사용 중인 컴퓨터 OS를 선택하세요";
+          row.innerHTML =
+            '<a class="btn-dl-main" data-dl="mac" href="' + MAC_URL + '">' + APPLE_SVG + '<span>' + (isEn ? "macOS (.dmg)" : "macOS 다운로드 (.dmg)") + '</span></a>' +
+            '<a class="btn-dl-secondary" data-dl="win" href="' + WIN_URL + '">' + WIN_SVG + '<span>' + (isEn ? "Windows (.exe)" : "Windows 다운로드 (.exe)") + '</span></a>';
+          cap.textContent = isEn
+            ? "Each installer bundles the app + full KR/EN PDF manuals · 14-day free trial"
+            : "각 설치 파일에 앱과 한/영 PDF 매뉴얼이 모두 포함됩니다 · 14일 무료 체험";
+          sw.innerHTML =
+            '<a data-dl="win" href="' + WIN_PORTABLE_URL + '">' + (isEn ? "Windows Portable (.exe)" : "Windows 포터블 (.exe)") + '</a>' +
+            '<a href="' + ALL_RELEASES_URL + '" target="_blank" rel="noopener">' + (isEn ? "All files &amp; SHA-256 ↗" : "전체 파일 · 체크섬 ↗") + '</a>';
+        }
+
+        document.querySelectorAll("[data-dl]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            showStartedTip(el.getAttribute("data-dl"));
+          });
+        });
+      }
+
+      function applyLang(next) {
+        lang = next === "en" ? "en" : "ko";
+        document.body.classList.toggle("is-en", lang === "en");
+        document.documentElement.lang = lang;
+        try { localStorage.setItem("redeck_site_lang", lang); } catch (e) {}
+        document.getElementById("lang-toggle").textContent = lang === "en" ? "EN / 한국어" : "한국어 / EN";
+        renderDownloadHub();
+      }
+
+      document.getElementById("lang-toggle").addEventListener("click", function () {
+        applyLang(lang === "ko" ? "en" : "ko");
+      });
+
+      applyLang(lang);
+    })();
+  </script>
+</body>
+</html>
