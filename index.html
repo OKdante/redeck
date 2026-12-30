@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ReDeck — Liquid Glass Desk Console for Mac &amp; Windows</title>
-  <meta name="description" content="Turn any old iPad, Galaxy Tab, Android tablet, or phone into a wireless Liquid Glass touch control console &amp; AI desk hub for macOS &amp; Windows. 14-day free trial.">
-  <meta property="og:title" content="ReDeck — Old Screens, Reborn as a Pro Desk Console">
-  <meta property="og:description" content="Wireless Action Deck, AI &amp; Hands-Free Voice Hub, Audio Switcher &amp; System Monitor for macOS &amp; Windows. Auto-detects your OS for 1-click download.">
+  <title>ReDeck — Skip the $200 Macro Pad. Use the Tablet in Your Drawer.</title>
+  <meta name="description" content="Skip the $200 hardware controller. Scan one QR code on an old iPad or Android tablet to launch apps, switch audio outputs, and run ChatGPT, Claude, or Gemini in one tap. 14-day free trial for Mac &amp; Windows.">
+  <meta property="og:title" content="ReDeck — Skip the $200 Macro Pad. Use the Tablet in Your Drawer.">
+  <meta property="og:description" content="Turn your spare iPad or Android tablet into a wireless Mac &amp; Windows control console with AI, audio switching, and live monitoring. 14-day free trial, $9 lifetime.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://okdante.github.io/redeck/">
   <meta property="og:image" content="https://okdante.github.io/redeck/assets/hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ReDeck — Liquid Glass Desk Console">
-  <meta name="twitter:description" content="Turn any old iPad or Android tablet into a wireless control console for Mac &amp; Windows. Manuals bundled inside every installer.">
+  <meta name="twitter:title" content="ReDeck — Skip the $200 Macro Pad">
+  <meta name="twitter:description" content="Turn any old iPad or Android tablet into a wireless desk console for Mac &amp; Windows. $9 one-time after a 14-day free trial.">
   <meta name="twitter:image" content="https://okdante.github.io/redeck/assets/hero.jpg">
   <meta name="theme-color" content="#090e19">
   <link rel="icon" type="image/png" href="assets/icon.png">
@@ -22,7 +22,7 @@
       color-scheme: dark;
       --bg: #080d18;
       --panel: rgba(18, 27, 45, 0.72);
-      --panel-strong: rgba(20, 30, 50, 0.88);
+      --panel-strong: rgba(20, 30, 50, 0.90);
       --sub: rgba(255, 255, 255, 0.055);
       --border: rgba(255, 255, 255, 0.14);
       --border-hi: rgba(255, 255, 255, 0.24);
@@ -55,7 +55,7 @@
     }
 
     a { color: inherit; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
     /* Sticky Liquid Glass Navbar */
     .nav-wrap {
@@ -63,10 +63,10 @@
       padding: 12px 16px 0;
     }
     .nav {
-      max-width: 1120px; margin: 0 auto;
+      max-width: 1100px; margin: 0 auto;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 9px 14px; border-radius: 18px;
-      background: rgba(12, 18, 32, 0.72);
+      background: rgba(12, 18, 32, 0.76);
       backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--border);
       box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
@@ -86,12 +86,18 @@
 
     .pill-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
       border: 1px solid var(--border); background: rgba(255, 255, 255, 0.08);
       color: var(--text); text-decoration: none; cursor: pointer; white-space: nowrap;
       transition: transform 0.14s ease, background 0.14s ease, filter 0.14s ease;
     }
     .pill-btn:hover { background: rgba(255, 255, 255, 0.15); }
+    .pill-btn.is-primary {
+      background: linear-gradient(135deg, #38bdf8, #3b82f6);
+      color: #041322; border-color: transparent; font-weight: 800;
+      box-shadow: 0 8px 20px -8px rgba(56, 189, 248, 0.55);
+    }
+    .pill-btn.is-primary:hover { filter: brightness(1.06); background: linear-gradient(135deg, #38bdf8, #3b82f6); }
     .pill-btn.is-buy {
       background: linear-gradient(135deg, #34d399, #10b981);
       color: #032015; border-color: transparent; font-weight: 800;
@@ -101,31 +107,35 @@
 
     /* Hero */
     .hero {
-      padding: 46px 0 34px;
+      padding: 42px 0 28px;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 6px 13px; border-radius: 999px;
-      background: rgba(56, 189, 248, 0.13); border: 1px solid rgba(56, 189, 248, 0.34);
-      color: #bae6fd; font-size: 12px; font-weight: 700; margin-bottom: 18px;
+    .hero-eyebrow {
+      font-size: 12.5px; font-weight: 700; color: #bae6fd;
+      padding: 5px 13px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.30);
+      margin-bottom: 16px; order: 1;
     }
     .hero h1 {
-      margin: 0 auto; max-width: 820px;
-      font-size: clamp(32px, 5.2vw, 54px); font-weight: 900;
-      letter-spacing: -0.03em; line-height: 1.12;
+      margin: 0 auto; max-width: 820px; order: 2;
+      font-size: clamp(31px, 5.2vw, 54px); font-weight: 900;
+      letter-spacing: -0.03em; line-height: 1.14;
       background: linear-gradient(180deg, #ffffff 30%, #c6daf7 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .hero-sub {
-      margin: 16px auto 0; max-width: 660px;
-      font-size: clamp(15px, 2vw, 18px); color: var(--muted); line-height: 1.6;
+      margin: 15px auto 0; max-width: 650px; order: 3;
+      font-size: clamp(15px, 2vw, 17.5px); color: var(--muted); line-height: 1.62;
     }
+    .hero-sub strong { color: var(--text); font-weight: 700; }
 
-    /* OS Auto-Detect Download Card */
+    /* OS Auto-Detect Download Hub */
     .dl-hub {
-      margin: 26px auto 0; max-width: 680px;
-      padding: 18px 20px; border-radius: 22px;
+      margin: 24px auto 0; width: 100%; max-width: 700px; order: 4;
+      padding: 18px 20px 15px; border-radius: 22px;
       background: var(--panel); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--border-hi); box-shadow: var(--shadow);
     }
@@ -162,23 +172,35 @@
     }
     .btn-dl-secondary:hover { background: rgba(255, 255, 255, 0.15); }
     .dl-caption {
-      margin-top: 10px; font-size: 12.5px; color: var(--muted);
+      margin-top: 9px; font-size: 12.5px; color: var(--muted);
     }
+
+    /* 1-Line Trust Strip right under CTA */
+    .trust-strip {
+      margin-top: 12px; padding: 8px 12px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px;
+      font-size: 11.8px; font-weight: 600; color: #dbeafe;
+    }
+    .trust-strip span { white-space: nowrap; }
+
     .dl-switches {
-      margin-top: 11px; padding-top: 11px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px;
-      font-size: 12px; color: var(--dim);
+      margin-top: 11px; padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px;
+      font-size: 11.8px; color: var(--dim);
     }
-    .dl-switches a, .dl-switches button {
+    .dl-switches a {
       color: #cbd5e1; text-decoration: none; font-weight: 600;
-      background: none; border: none; padding: 0; font-size: 12px; cursor: pointer;
     }
-    .dl-switches a:hover, .dl-switches button:hover { color: var(--blue); text-decoration: underline; }
+    .dl-switches a:hover { color: var(--blue); text-decoration: underline; }
+    .dl-pratfall {
+      margin-top: 7px; font-size: 11px; color: var(--dim);
+    }
     .dl-mobile-note {
-      font-size: 13px; color: #fde68a; background: rgba(251, 191, 36, 0.11);
+      font-size: 12.8px; color: #fde68a; background: rgba(251, 191, 36, 0.11);
       border: 1px solid rgba(251, 191, 36, 0.34); border-radius: 12px;
-      padding: 9px 12px; margin-bottom: 12px; line-height: 1.5;
+      padding: 9px 12px; margin-bottom: 11px; line-height: 1.5;
     }
 
     /* Post-click first-launch helper banner */
@@ -196,7 +218,7 @@
 
     /* Hero Frame */
     .hero-frame {
-      margin: 30px auto 0; max-width: 980px;
+      margin: 28px auto 0; width: 100%; max-width: 960px; order: 5;
       border-radius: 24px; padding: 8px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--border-hi);
@@ -207,19 +229,49 @@
     }
 
     /* Sections */
-    section.block { padding: 54px 0 18px; }
-    .sec-eyebrow {
-      display: inline-block; font-size: 11.5px; font-weight: 800;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--blue); margin-bottom: 8px;
-    }
+    section.block { padding: 54px 0 14px; }
     .sec-title {
-      margin: 0; font-size: clamp(24px, 3.6vw, 34px);
-      font-weight: 900; letter-spacing: -0.025em; line-height: 1.2;
+      margin: 0; font-size: clamp(23px, 3.6vw, 34px);
+      font-weight: 900; letter-spacing: -0.025em; line-height: 1.22;
     }
-    .sec-sub { margin: 10px 0 0; font-size: 15px; color: var(--muted); max-width: 680px; }
+    .sec-sub { margin: 10px 0 0; font-size: 15px; color: var(--muted); max-width: 660px; }
     .sec-center { text-align: center; }
     .sec-center .sec-sub { margin-left: auto; margin-right: auto; }
+
+    /* Comparison Table */
+    .compare-wrap {
+      margin: 24px auto 0; max-width: 900px;
+      border-radius: 22px; overflow: hidden;
+      background: var(--panel); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .compare-scroll { overflow-x: auto; }
+    table.compare {
+      width: 100%; border-collapse: collapse; font-size: 13.8px; min-width: 600px;
+    }
+    table.compare th, table.compare td {
+      padding: 14px 16px; text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    table.compare tr:last-child td { border-bottom: none; }
+    table.compare thead th {
+      font-size: 12.8px; font-weight: 800; color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    table.compare td.row-k { font-weight: 700; color: var(--text); width: 22%; }
+    table.compare td.is-muted { color: var(--dim); width: 24%; }
+    table.compare th.is-redeck {
+      color: var(--emerald); font-size: 14px;
+      background: rgba(52, 211, 153, 0.11);
+      border-left: 1px solid rgba(52, 211, 153, 0.3);
+      border-right: 1px solid rgba(52, 211, 153, 0.3);
+    }
+    table.compare td.is-redeck {
+      color: #ecfdf5; font-weight: 800; width: 30%;
+      background: rgba(52, 211, 153, 0.07);
+      border-left: 1px solid rgba(52, 211, 153, 0.25);
+      border-right: 1px solid rgba(52, 211, 153, 0.25);
+    }
 
     /* How It Works */
     .how-grid {
@@ -247,7 +299,7 @@
     .step-item h3 { margin: 0 0 3px; font-size: 15px; font-weight: 800; }
     .step-item p { margin: 0; font-size: 13px; color: var(--muted); }
 
-    /* Bento Features */
+    /* Bento Features (Scene-First) */
     .feat-grid {
       margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
     }
@@ -267,8 +319,8 @@
     .feat-ico.is-emerald { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.34); color: var(--emerald); }
     .feat-ico.is-amber { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.34); color: var(--amber); }
     .feat-ico.is-rose { background: rgba(251, 113, 133, 0.14); border-color: rgba(251, 113, 133, 0.34); color: var(--rose); }
-    .feat-card h3 { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.015em; }
-    .feat-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+    .feat-card h3 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.32; }
+    .feat-card p { margin: 0; font-size: 13.4px; color: var(--muted); line-height: 1.58; }
 
     /* Pricing */
     .price-grid {
@@ -284,7 +336,7 @@
       background: linear-gradient(155deg, rgba(16, 42, 48, 0.88), rgba(19, 29, 54, 0.88));
       border-color: rgba(52, 211, 153, 0.5);
     }
-    .price-tier { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .price-tier { font-size: 12px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
     .price-card.is-pro .price-tier { color: var(--emerald); }
     .price-val { font-size: 38px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; }
     .price-val small { font-size: 14px; font-weight: 600; color: var(--muted); margin-left: 4px; }
@@ -307,9 +359,25 @@
     details.faq .faq-a { margin-top: 9px; font-size: 13.5px; color: var(--muted); line-height: 1.62; }
     details.faq .faq-a strong { color: var(--text); }
 
+    /* Final Closing CTA */
+    .final-cta {
+      margin: 46px auto 0; max-width: 860px; text-align: center;
+      padding: 34px 26px; border-radius: 24px;
+      background: linear-gradient(145deg, rgba(16, 44, 62, 0.85), rgba(34, 24, 66, 0.85));
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      box-shadow: var(--shadow);
+    }
+    .final-cta h2 {
+      margin: 0; font-size: clamp(22px, 3.2vw, 30px); font-weight: 900; letter-spacing: -0.025em;
+    }
+    .final-cta p {
+      margin: 10px auto 20px; max-width: 540px; font-size: 14.5px; color: var(--muted);
+    }
+    .final-cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
     /* Footer */
     footer {
-      margin-top: 54px; padding: 28px 0 42px;
+      margin-top: 46px; padding: 26px 0 40px;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       color: var(--dim); font-size: 12.5px; text-align: center;
     }
@@ -329,10 +397,18 @@
       .how-grid { grid-template-columns: 1fr; }
       .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 600px) {
+    /* Phone-first first screen: show headline + desk photo + action right away */
+    @media (max-width: 720px) {
+      .hero { padding: 22px 0 18px; }
+      .hero-eyebrow { margin-bottom: 10px; font-size: 11.5px; }
+      .hero-sub { font-size: 14.5px; margin-top: 10px; }
+      .hero-frame { order: 4; margin-top: 16px; padding: 5px; border-radius: 18px; }
+      .hero-frame img { border-radius: 13px; }
+      .dl-hub { order: 5; margin-top: 16px; padding: 15px 14px 13px; }
+      .trust-strip { gap: 4px 10px; font-size: 11.2px; }
       .feat-grid, .price-grid { grid-template-columns: 1fr; }
       .btn-dl-main, .btn-dl-secondary { width: 100%; }
-      .hero { padding-top: 32px; }
+      section.block { padding: 42px 0 10px; }
     }
   </style>
 </head>
@@ -345,35 +421,36 @@
         <span class="brand-ver">v1.0</span>
       </a>
       <div class="nav-links">
+        <a href="#compare"><span data-lang="ko">비교</span><span data-lang="en">Compare</span></a>
         <a href="#how"><span data-lang="ko">연결 방법</span><span data-lang="en">How It Works</span></a>
         <a href="#features"><span data-lang="ko">기능</span><span data-lang="en">Features</span></a>
         <a href="#pricing"><span data-lang="ko">가격</span><span data-lang="en">Pricing</span></a>
-        <a href="#faq"><span data-lang="ko">FAQ</span><span data-lang="en">FAQ</span></a>
+        <a href="#faq">FAQ</a>
       </div>
       <div class="nav-actions">
         <button type="button" class="pill-btn" id="lang-toggle" aria-label="Toggle language">한국어 / EN</button>
-        <a class="pill-btn is-buy" href="https://buy.polar.sh/polar_cl_4RoK3IJfQLdKre9rABz3C4BO05JrQEXybo1IT20G2Ax" target="_blank" rel="noopener">
-          <span data-lang="ko">Pro 구매 ($9) ↗</span>
-          <span data-lang="en">Buy Pro ($9) ↗</span>
+        <a class="pill-btn is-primary" href="#download">
+          <span data-lang="ko">14일 무료 체험</span>
+          <span data-lang="en">Start Free Trial</span>
         </a>
       </div>
     </nav>
   </div>
 
   <main id="top" class="container">
-    <!-- Hero + OS Auto-Detect Download Hub -->
+    <!-- Hero + Option A Headline + Phone-First Layout -->
     <section class="hero">
-      <div class="hero-badge">
-        <span data-lang="ko">✦ Mac &amp; Windows 지원 · 태블릿 앱 설치 불필요 · 14일 무료 체험</span>
-        <span data-lang="en">✦ Mac &amp; Windows · Zero App Store Download · 14-Day Free Trial</span>
+      <div class="hero-eyebrow">
+        <span data-lang="ko">Mac · Windows용 무선 터치 컨트롤 콘솔</span>
+        <span data-lang="en">Wireless touch console for Mac &amp; Windows</span>
       </div>
       <h1>
-        <span data-lang="ko">서랍 속 구형 태블릿을<br>프로 데스크 컨트롤 콘솔로</span>
-        <span data-lang="en">Old Screens, Reborn as a<br>Pro Desk Control Console</span>
+        <span data-lang="ko">20만 원짜리 컨트롤러 대신,<br>서랍 속 아이패드.</span>
+        <span data-lang="en">Skip the $200 macro pad.<br>Use the tablet in your drawer.</span>
       </h1>
       <p class="hero-sub">
-        <span data-lang="ko">방치된 아이패드·갤럭시탭·스마트폰에서 QR 코드만 찍으세요. 10초 만에 <strong>AI 허브 · 핸즈프리 음성 · 액션 덱 · 시스템 모니터링 · 오디오 전환</strong> 콘솔로 재탄생합니다.</span>
-        <span data-lang="en">Scan one QR code on your spare iPad, Galaxy Tab, or phone to turn it into a wireless <strong>Liquid Glass Action Deck, AI Hub, Audio Switcher &amp; System Monitor</strong> in 10 seconds.</span>
+        <span data-lang="ko">구형 아이패드·갤럭시탭에 QR만 찍으세요. 10초 만에 앱 실행, 오디오 전환, <strong>ChatGPT·Claude·Gemini 원터치 AI 패드</strong>로 바뀝니다.</span>
+        <span data-lang="en">Scan one QR code on an old iPad or Android tablet. Launch apps, switch audio outputs, and run <strong>ChatGPT, Claude, or Gemini</strong> in one tap.</span>
       </p>
 
       <div class="dl-hub" id="download">
@@ -384,7 +461,21 @@
         <div class="dl-mobile-note" id="dl-mobile-note" style="display:none;"></div>
         <div class="dl-primary-row" id="dl-primary-row"></div>
         <div class="dl-caption" id="dl-caption"></div>
+        <div class="trust-strip">
+          <span data-lang="ko">🔒 100% 로컬 Wi-Fi</span>
+          <span data-lang="ko">💳 카드 등록 없이 체험</span>
+          <span data-lang="ko">🖥 키 1개로 최대 3대</span>
+          <span data-lang="ko">📄 한/영 매뉴얼 포함</span>
+          <span data-lang="en">🔒 100% local Wi-Fi</span>
+          <span data-lang="en">💳 No card required</span>
+          <span data-lang="en">🖥 Up to 3 PCs per key</span>
+          <span data-lang="en">📄 KR/EN manuals included</span>
+        </div>
         <div class="dl-switches" id="dl-switches"></div>
+        <div class="dl-pratfall">
+          <span data-lang="ko">인디 직접 배포 · 최초 1회 OS 보안 허용 안내 동봉 · SHA-256 체크섬 공개</span>
+          <span data-lang="en">Direct indie release · One-time OS security step included · SHA-256 verified</span>
+        </div>
         <div class="dl-started-tip" id="dl-started-tip" role="status" aria-live="polite"></div>
       </div>
 
@@ -393,17 +484,76 @@
       </div>
     </section>
 
+    <!-- 3-Column Price Anchoring Comparison -->
+    <section class="block" id="compare">
+      <div class="sec-center">
+        <h2 class="sec-title">
+          <span data-lang="ko">왜 20만 원대 장비 대신 ReDeck일까요?</span>
+          <span data-lang="en">Why buy $200 hardware when you already own a screen?</span>
+        </h2>
+        <p class="sec-sub">
+          <span data-lang="ko">새 장비를 사거나 매월 구독료를 내기 전에, 집에 놀고 있는 태블릿으로 먼저 써보세요.</span>
+          <span data-lang="en">Put the tablet you already bought to work instead of buying another gadget or monthly plan.</span>
+        </p>
+      </div>
+      <div class="compare-wrap">
+        <div class="compare-scroll">
+          <table class="compare">
+            <thead>
+              <tr>
+                <th><span data-lang="ko">구분</span><span data-lang="en">Feature</span></th>
+                <th><span data-lang="ko">하드웨어 컨트롤러</span><span data-lang="en">Hardware macro pad</span></th>
+                <th><span data-lang="ko">월 구독형 패드 앱</span><span data-lang="en">Monthly pad apps</span></th>
+                <th class="is-redeck">ReDeck</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-k"><span data-lang="ko">비용</span><span data-lang="en">Price</span></td>
+                <td class="is-muted"><span data-lang="ko">20만~30만 원대 ($150–$250)</span><span data-lang="en">$150–$250 upfront</span></td>
+                <td class="is-muted"><span data-lang="ko">매월 정기 결제</span><span data-lang="en">Recurring monthly fee</span></td>
+                <td class="is-redeck"><span data-lang="ko">$9 (1회 결제 · 평생)</span><span data-lang="en">$9 one-time · lifetime</span></td>
+              </tr>
+              <tr>
+                <td class="row-k"><span data-lang="ko">준비물</span><span data-lang="en">Setup</span></td>
+                <td class="is-muted"><span data-lang="ko">새 장비 + USB 케이블</span><span data-lang="en">New hardware + USB cable</span></td>
+                <td class="is-muted"><span data-lang="ko">앱스토어 설치 + 계정 가입</span><span data-lang="en">App Store + account</span></td>
+                <td class="is-redeck"><span data-lang="ko">집에 있는 태블릿 + QR 스캔</span><span data-lang="en">Old tablet + 1 QR scan</span></td>
+              </tr>
+              <tr>
+                <td class="row-k"><span data-lang="ko">AI · 음성 · 모니터</span><span data-lang="en">AI &amp; monitoring</span></td>
+                <td class="is-muted"><span data-lang="ko">제한적 · 별도 플러그인</span><span data-lang="en">Limited / plugins</span></td>
+                <td class="is-muted"><span data-lang="ko">일부 지원</span><span data-lang="en">Partial support</span></td>
+                <td class="is-redeck"><span data-lang="ko">기본 내장 (추가 API 비용 $0)</span><span data-lang="en">Built-in ($0 extra API cost)</span></td>
+              </tr>
+              <tr>
+                <td class="row-k"><span data-lang="ko">지원 컴퓨터 수</span><span data-lang="en">Computers</span></td>
+                <td class="is-muted"><span data-lang="ko">1대 연결</span><span data-lang="en">1 computer</span></td>
+                <td class="is-muted"><span data-lang="ko">구독 등급별 제한</span><span data-lang="en">Plan-limited</span></td>
+                <td class="is-redeck"><span data-lang="ko">최대 3대 (언제든 이전)</span><span data-lang="en">Up to 3 PCs (transferable)</span></td>
+              </tr>
+              <tr>
+                <td class="row-k"><span data-lang="ko">데이터 보안</span><span data-lang="en">Privacy</span></td>
+                <td class="is-muted"><span data-lang="ko">로컬 USB</span><span data-lang="en">Local USB</span></td>
+                <td class="is-muted"><span data-lang="ko">클라우드 로그인 필요</span><span data-lang="en">Cloud account required</span></td>
+                <td class="is-redeck"><span data-lang="ko">100% 로컬 Wi-Fi (외부 서버 0)</span><span data-lang="en">100% local Wi-Fi (zero cloud)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <!-- 3-Step Visual Setup -->
     <section class="block" id="how">
       <div class="sec-center">
-        <span class="sec-eyebrow">HOW IT WORKS</span>
         <h2 class="sec-title">
-          <span data-lang="ko">설치부터 연결까지 딱 10초</span>
-          <span data-lang="en">Up and Running in 10 Seconds</span>
+          <span data-lang="ko">설치부터 연결까지 10초면 끝납니다</span>
+          <span data-lang="en">Up and running in 10 seconds</span>
         </h2>
         <p class="sec-sub">
-          <span data-lang="ko">설치 파일 1개 안에 앱과 한글·영문 PDF 매뉴얼이 모두 들어 있습니다. 태블릿에는 아무것도 설치할 필요가 없습니다.</span>
-          <span data-lang="en">One installer includes the app plus full Korean &amp; English PDF manuals. Nothing to install on your tablet or phone.</span>
+          <span data-lang="ko">설치 파일 1개 안에 앱과 한글·영문 PDF 매뉴얼이 모두 들어 있습니다. 태블릿에는 따로 설치할 앱이 없습니다.</span>
+          <span data-lang="en">One installer includes the app and both Korean &amp; English PDF manuals. Nothing to install on your tablet.</span>
         </p>
       </div>
       <div class="how-grid">
@@ -415,66 +565,65 @@
             <span class="step-num">1</span>
             <div>
               <h3><span data-lang="ko">컴퓨터에 ReDeck 설치</span><span data-lang="en">Install on Mac or Windows</span></h3>
-              <p><span data-lang="ko">위 버튼으로 내 OS용 설치 파일 1개만 받아 실행하세요. (한/영 PDF 매뉴얼 자동 포함)</span><span data-lang="en">Click the button above for your OS — one download includes the app and full PDF manuals.</span></p>
+              <p><span data-lang="ko">위 버튼으로 내 OS용 파일 1개만 받아 실행하세요. 한/영 PDF 매뉴얼이 함께 포함됩니다.</span><span data-lang="en">Download the single file for your OS. Both KR/EN PDF manuals are bundled inside.</span></p>
             </div>
           </div>
           <div class="step-item">
             <span class="step-num">2</span>
             <div>
-              <h3><span data-lang="ko">태블릿 카메라로 QR 스캔</span><span data-lang="en">Scan QR with Your Tablet</span></h3>
-              <p><span data-lang="ko">같은 Wi-Fi에서 QR을 찍고 컴퓨터에서 <strong>[승인]</strong>을 누르면 즉시 안전하게 페어링됩니다.</span><span data-lang="en">Scan on the same Wi-Fi and click <strong>[Approve]</strong> on your computer — instant secure pairing.</span></p>
+              <h3><span data-lang="ko">태블릿 카메라로 QR 스캔</span><span data-lang="en">Scan the QR on your tablet</span></h3>
+              <p><span data-lang="ko">같은 Wi-Fi에서 QR을 찍고 컴퓨터에서 <strong>[승인]</strong>을 누르면 즉시 연결됩니다.</span><span data-lang="en">Scan on the same Wi-Fi and click <strong>[Approve]</strong> on your computer to connect.</span></p>
             </div>
           </div>
           <div class="step-item">
             <span class="step-num">3</span>
             <div>
-              <h3><span data-lang="ko">전체화면 앱처럼 바로 사용</span><span data-lang="en">Use Fullscreen Like a Native App</span></h3>
-              <p><span data-lang="ko">iPad는 공유 → <strong>홈 화면에 추가</strong>, Android는 <strong>[앱 설치]</strong> 1탭으로 주소창 없이 꽉 채워집니다.</span><span data-lang="en">Add to Home Screen on iPad or tap <strong>[Install]</strong> on Android for borderless fullscreen control.</span></p>
+              <h3><span data-lang="ko">주소창 없는 전체화면으로 사용</span><span data-lang="en">Launch fullscreen like an app</span></h3>
+              <p><span data-lang="ko">iPad는 공유 → <strong>홈 화면에 추가</strong>, Android는 <strong>[앱 설치]</strong>를 한 번 누르면 화면에 꽉 차게 열립니다.</span><span data-lang="en">Add to Home Screen on iPad or tap <strong>[Install]</strong> on Android for borderless fullscreen.</span></p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6-Card Bento Feature Showcase -->
+    <!-- Scene-First Benefit Cards -->
     <section class="block" id="features">
       <div class="sec-center">
-        <span class="sec-eyebrow">FEATURES</span>
         <h2 class="sec-title">
-          <span data-lang="ko">책상 위에서 필요한 모든 컨트롤을 한 화면에</span>
-          <span data-lang="en">Everything You Need on Your Desk, One Tap Away</span>
+          <span data-lang="ko">책상 위에서 실제로 쓰게 되는 6가지 장면</span>
+          <span data-lang="en">Six things you will actually use every day</span>
         </h2>
       </div>
       <div class="feat-grid">
         <article class="feat-card">
           <span class="feat-ico is-violet" aria-hidden="true">✦</span>
-          <h3><span data-lang="ko">ReDeck AI &amp; 핸즈프리 음성</span><span data-lang="en">ReDeck AI &amp; Hands-Free Voice</span></h3>
-          <p><span data-lang="ko">API 키 없이 기존 ChatGPT·Claude·Perplexity·Gemini로 3줄 요약, 15개 언어 번역, 화면 AI를 바로 실행합니다. 말을 멈추면 2.2초 뒤 자동 전송되는 음성 명령과 선택형 직통 API·로컬 Ollama까지 지원합니다.</span><span data-lang="en">Use your logged-in ChatGPT, Claude, Perplexity, or Gemini with zero API keys — Summarize, 15-lang Translate, Screen AI, and 2.2s silence auto-submit voice. Optional BYOK API &amp; local Ollama included.</span></p>
-        </article>
-        <article class="feat-card">
-          <span class="feat-ico" aria-hidden="true">⊞</span>
-          <h3><span data-lang="ko">액션 덱 · 3가지 스타일 · 4종 프리셋</span><span data-lang="en">Action Deck · 3 Styles · 4 Presets</span></h3>
-          <p><span data-lang="ko">일반·오디오 프로듀서·개발자·영상 크리에이터 프리셋과 에칭·콘솔 LED·도트 매트릭스 스타일을 전환하고, 앱·웹사이트·단축키를 <code>+ 추가</code>·<code>편집</code>으로 자유롭게 배치하세요.</span><span data-lang="en">Switch between General, Audio, Developer &amp; Creator presets plus Etched, Console LED &amp; Dot Matrix themes. Add, reorder, and customize apps, URLs, folders &amp; shortcuts live.</span></p>
+          <h3><span data-lang="ko">글 복사 후 탭 한 번 → AI 요약·번역·음성</span><span data-lang="en">Copy, tap, done with your own AI</span></h3>
+          <p><span data-lang="ko">복사한 글을 탭 한 번에 3줄 요약, 15개 언어 번역, 화면 분석으로 보냅니다. 말을 멈추면 2.2초 뒤 자동 전송되는 핸즈프리 음성도 지원하며, 평소 쓰던 ChatGPT·Claude·Perplexity·Gemini를 추가 비용 없이 씁니다.</span><span data-lang="en">Send copied text for 3-line summaries, 15-language translation, or live Screen AI. Hands-free voice auto-submits 2.2s after you pause, using your logged-in ChatGPT, Claude, Perplexity, or Gemini at $0 extra.</span></p>
         </article>
         <article class="feat-card">
           <span class="feat-ico is-rose" aria-hidden="true">♫</span>
-          <h3><span data-lang="ko">오디오 전환 · DDC/CI · 미디어</span><span data-lang="en">Audio Switcher · DDC/CI · Media</span></h3>
-          <p><span data-lang="ko">스피커와 오디오 인터페이스를 원터치로 전환하고, Apple Silicon 외장 모니터(DDC/CI) 볼륨 조절과 Apple Music·Spotify·YouTube Music·VLC 재생 컨트롤을 즉시 조작합니다.</span><span data-lang="en">Swap speakers and audio interfaces in one tap, adjust volume (including Apple Silicon external monitor DDC/CI), and control Apple Music, Spotify, YouTube Music &amp; VLC.</span></p>
+          <h3><span data-lang="ko">스피커 ↔ 오인페 전환과 외장 모니터 볼륨</span><span data-lang="en">One-tap audio output &amp; monitor volume</span></h3>
+          <p><span data-lang="ko">작업하다가 탭 한 번으로 모니터 스피커와 헤드폰·오인페를 전환합니다. Apple Silicon 외장 모니터(DDC/CI) 볼륨 조절과 Apple Music·Spotify·YouTube Music·VLC 재생 컨트롤도 한곳에 있습니다.</span><span data-lang="en">Jump between speakers, headphones, and audio interfaces in one tap. Control Apple Silicon external monitor volume (DDC/CI) plus Apple Music, Spotify, YouTube Music, and VLC playback.</span></p>
+        </article>
+        <article class="feat-card">
+          <span class="feat-ico" aria-hidden="true">⊞</span>
+          <h3><span data-lang="ko">내 직군에 맞춘 버튼 덱과 3가지 질감</span><span data-lang="en">A button deck styled for your desk</span></h3>
+          <p><span data-lang="ko">일반·오디오 프로듀서·개발자·영상 크리에이터 프리셋으로 바로 시작하고, 에칭·콘솔 LED·도트 매트릭스 스타일을 전환하세요. 자주 쓰는 앱·웹사이트·단축키를 <code>+ 추가</code>와 <code>편집</code>으로 배치합니다.</span><span data-lang="en">Start with General, Audio, Developer, or Video presets and swap between Etched, Console LED, and Dot Matrix finishes. Add, reorder, and customize apps, URLs, folders, and shortcuts live.</span></p>
         </article>
         <article class="feat-card">
           <span class="feat-ico is-emerald" aria-hidden="true">◎</span>
-          <h3><span data-lang="ko">실시간 시스템 모니터링 (2~6 위젯)</span><span data-lang="en">Live System Telemetry (2–6 Widgets)</span></h3>
-          <p><span data-lang="ko">CPU·RAM(원터치 정리)·네트워크 속도·SSD·상위 프로세스·전원·부하·가동시간 중 원하는 2~6개 위젯을 고르고, 상세 그래프 탭에서 병목 앱을 바로 찾으세요.</span><span data-lang="en">Pick 2–6 widgets from CPU, RAM (1-tap clean), Network, SSD, Top Processes, Power, Load &amp; Uptime — plus full live sparkline graphs in the System tab.</span></p>
+          <h3><span data-lang="ko">컴퓨터 켤 때 같이 켜지는 시스템 모니터</span><span data-lang="en">Wakes with your PC, watches your stats</span></h3>
+          <p><span data-lang="ko">충전선만 꽂아두면 컴퓨터가 켜질 때 같이 켜지고, 꺼질 때 같이 어두워집니다. CPU·RAM(원터치 정리)·네트워크·SSD·상위 프로세스·전원 중 원하는 2~6개 위젯과 상세 그래프를 보여줍니다.</span><span data-lang="en">Plug it in and forget it — dims when your computer sleeps and wakes when you boot. Choose 2–6 live widgets from CPU, RAM clean, Network, SSD, Top Processes, Power, Load, and Uptime.</span></p>
         </article>
         <article class="feat-card">
           <span class="feat-ico is-amber" aria-hidden="true">▦</span>
-          <h3><span data-lang="ko">캘린더·할일 · 클립보드 · 메모장</span><span data-lang="en">Calendar, Clipboard &amp; Scratchpad</span></h3>
-          <p><span data-lang="ko">날짜별 할일 관리(중요 별표·완료 정리), PC/Mac↔태블릿 양방향 클립보드 전송, 자동 저장 스크래치패드, 실시간 날씨와 러닝 복장 추천까지 한 번에 담았습니다.</span><span data-lang="en">Monthly Calendar &amp; To-Do sync, two-way PC/Mac ↔ tablet clipboard bridge, auto-saved scratchpad, and live MET Norway weather with running gear advice.</span></p>
+          <h3><span data-lang="ko">PC와 태블릿 사이 메모·링크 바로 넘기기</span><span data-lang="en">Shared clipboard, scratchpad &amp; calendar</span></h3>
+          <p><span data-lang="ko">태블릿에 적은 메모나 주소를 컴퓨터 클립보드로 즉시 보내고, 반대로 PC 복사 내용도 불러옵니다. 날짜별 할일(별표·완료 정리), 자동 저장 스크래치패드, 실시간 날씨와 러닝 복장 추천이 함께 들어 있습니다.</span><span data-lang="en">Push links or snippets straight to your computer clipboard and pull them back anytime. Includes monthly Calendar &amp; To-Do sync, an auto-saved scratchpad, and live MET Norway weather with running gear tips.</span></p>
         </article>
         <article class="feat-card">
           <span class="feat-ico" aria-hidden="true">◆</span>
-          <h3><span data-lang="ko">100% 로컬 보안 &amp; 프라이버시</span><span data-lang="en">100% Local-First Privacy</span></h3>
-          <p><span data-lang="ko">모든 제어·메모·클립보드는 집 안 Wi-Fi/USB 안에서만 통신하며 개발자 중계 서버가 없습니다. QR·6자리 PIN·5회 실패 잠금·HMAC 서명으로 안전하게 보호됩니다.</span><span data-lang="en">Every control, note, and clipboard call stays strictly on your local LAN/USB — zero developer relay servers, zero ads, zero telemetry. Protected by QR/PIN &amp; 5-try lockout.</span></p>
+          <h3><span data-lang="ko">집 안 Wi-Fi 밖으로 나가지 않는 제어 신호</span><span data-lang="en">Stays inside your home Wi-Fi</span></h3>
+          <p><span data-lang="ko">버튼·모니터링·메모·클립보드는 로컬 Wi-Fi/USB 안에서만 오가며 개발자 중계 서버가 없습니다. QR·6자리 PIN 인증, 5회 오류 시 60초 잠금, HMAC 서명 쿠키로 안전하게 보호합니다.</span><span data-lang="en">Actions, telemetry, notes, and clipboard traffic stay strictly on your local LAN/USB with zero developer relay servers, ads, or trackers. Secured with QR/PIN approval and 5-try lockout.</span></p>
         </article>
       </div>
     </section>
@@ -482,14 +631,13 @@
     <!-- Pricing -->
     <section class="block" id="pricing">
       <div class="sec-center">
-        <span class="sec-eyebrow">PRICING</span>
         <h2 class="sec-title">
           <span data-lang="ko">구독 없는 단순한 가격</span>
-          <span data-lang="en">Simple, Subscription-Free Pricing</span>
+          <span data-lang="en">One price, zero subscriptions</span>
         </h2>
         <p class="sec-sub">
-          <span data-lang="ko">먼저 14일간 모든 기능을 무료로 충분히 써보신 뒤, 마음에 드실 때 한 번만 결제하세요.</span>
-          <span data-lang="en">Try every single feature free for 14 days. Pay once if you love it — no recurring fees ever.</span>
+          <span data-lang="ko">14일간 모든 기능을 먼저 써보시고, 책상 위에서 진짜 쓰게 되면 한 번만 결제하세요.</span>
+          <span data-lang="en">Test everything free for 14 days. Pay once if it earns a spot on your desk.</span>
         </p>
       </div>
       <div class="price-grid">
@@ -500,7 +648,7 @@
             <li><span data-lang="ko">카드 등록 없이 즉시 설치·사용</span><span data-lang="en">No credit card required</span></li>
             <li><span data-lang="ko">macOS &amp; Windows 설치 파일 + PDF 매뉴얼</span><span data-lang="en">macOS &amp; Windows installers + PDF manuals</span></li>
             <li><span data-lang="ko">AI · 음성 · 액션 덱 · 모니터링 전체 체험</span><span data-lang="en">Full AI, Voice, Deck &amp; Telemetry access</span></li>
-            <li><span data-lang="ko">태블릿 상단 바에 남은 일수 표시</span><span data-lang="en">Remaining days shown clearly on tablet</span></li>
+            <li><span data-lang="ko">태블릿 상단 바에 남은 일수 표시</span><span data-lang="en">Remaining days shown on tablet top bar</span></li>
           </ul>
           <a class="pill-btn price-cta" href="#download" style="min-height:46px;font-size:14px;">
             <span data-lang="ko">↑ 내 OS용 무료 체험 받기</span>
@@ -513,7 +661,7 @@
           <ul class="price-list">
             <li><span data-lang="ko">키 1개로 <strong>최대 3대 컴퓨터</strong> 등록</span><span data-lang="en">Activate on up to <strong>3 computers</strong> per key</span></li>
             <li><span data-lang="ko">[인증 해제] 및 고객 포털로 언제든 기기 이전</span><span data-lang="en">Easy seat transfer via [Deactivate] or portal</span></li>
-            <li><span data-lang="ko">체험 배지 &amp; 구매 버튼 자동 숨김</span><span data-lang="en">Trial pill &amp; buy buttons auto-hide cleanly</span></li>
+            <li><span data-lang="ko">체험 배지 &amp; 구매 버튼 자동 숨김</span><span data-lang="en">Trial badge &amp; buy buttons hide automatically</span></li>
             <li><span data-lang="ko">안전한 Polar.sh 결제 · 영수증/세금 자동 처리</span><span data-lang="en">Secure checkout &amp; invoicing via Polar.sh</span></li>
           </ul>
           <a class="pill-btn is-buy price-cta" href="https://buy.polar.sh/polar_cl_4RoK3IJfQLdKre9rABz3C4BO05JrQEXybo1IT20G2Ax" target="_blank" rel="noopener" style="min-height:46px;font-size:14px;">
@@ -527,18 +675,17 @@
     <!-- FAQ -->
     <section class="block" id="faq">
       <div class="sec-center">
-        <span class="sec-eyebrow">FAQ</span>
         <h2 class="sec-title">
           <span data-lang="ko">자주 묻는 질문</span>
-          <span data-lang="en">Frequently Asked Questions</span>
+          <span data-lang="en">Frequently asked questions</span>
         </h2>
       </div>
       <div class="faq-wrap">
         <details class="faq" open>
           <summary><span data-lang="ko">설치 파일 1개만 받으면 매뉴얼도 같이 오나요?</span><span data-lang="en">Are the manuals included in the installer?</span></summary>
           <div class="faq-a">
-            <span data-lang="ko">네! <strong>ReDeck-macOS.dmg</strong> 안에는 앱·첫 실행 안내·한/영 PDF 매뉴얼 2종·라이선스 고지가 모두 들어 있고, <strong>ReDeck-Windows-Setup.exe</strong>를 설치하면 앱과 한/영 PDF·HTML 매뉴얼이 함께 설치되며 시작 메뉴 바로가기까지 자동 생성됩니다.</span>
-            <span data-lang="en">Yes! <strong>ReDeck-macOS.dmg</strong> bundles the app, Read Me guide, both KR/EN PDF manuals, and notices. <strong>ReDeck-Windows-Setup.exe</strong> installs the app plus KR/EN PDF &amp; HTML manuals with Start Menu shortcuts.</span>
+            <span data-lang="ko">네. <strong>ReDeck-macOS.dmg</strong> 안에는 앱·첫 실행 안내·한/영 PDF 매뉴얼 2종·라이선스 고지가 모두 들어 있고, <strong>ReDeck-Windows-Setup.exe</strong>를 설치하면 앱과 한/영 PDF·HTML 매뉴얼이 함께 설치되며 시작 메뉴 바로가기까지 자동 생성됩니다.</span>
+            <span data-lang="en">Yes. <strong>ReDeck-macOS.dmg</strong> bundles the app, Read Me guide, both KR/EN PDF manuals, and notices. <strong>ReDeck-Windows-Setup.exe</strong> installs the app plus KR/EN PDF &amp; HTML manuals with Start Menu shortcuts.</span>
           </div>
         </details>
         <details class="faq">
@@ -565,10 +712,32 @@
         <details class="faq">
           <summary><span data-lang="ko">컴퓨터를 바꾸거나 포맷하면 라이선스를 옮길 수 있나요?</span><span data-lang="en">Can I move my Pro license to another computer?</span></summary>
           <div class="faq-a">
-            <span data-lang="ko">물론입니다! 키 1개로 최대 <strong>3대 컴퓨터</strong>에서 사용 가능하며, 온라인 상태에서 <strong>[인증 해제]</strong>를 누르면 슬롯이 즉시 반환됩니다. 포맷·분실 시에도 구매 영수증 이메일의 <strong>Polar 고객 포털</strong> 링크에서 직접 기기 슬롯을 해제할 수 있습니다.</span>
-            <span data-lang="en">Yes! Each key activates up to <strong>3 computers</strong>. Click <strong>[Deactivate]</strong> while online to release a seat, or manage/deactivate devices anytime via the <strong>Polar Customer Portal</strong> link in your receipt email.</span>
+            <span data-lang="ko">물론입니다. 키 1개로 최대 <strong>3대 컴퓨터</strong>에서 사용 가능하며, 온라인 상태에서 <strong>[인증 해제]</strong>를 누르면 슬롯이 즉시 반환됩니다. 포맷·분실 시에도 구매 영수증 이메일의 <strong>Polar 고객 포털</strong> 링크에서 직접 기기 슬롯을 해제할 수 있습니다.</span>
+            <span data-lang="en">Yes. Each key activates up to <strong>3 computers</strong>. Click <strong>[Deactivate]</strong> while online to release a seat, or manage/deactivate devices anytime via the <strong>Polar Customer Portal</strong> link in your receipt email.</span>
           </div>
         </details>
+      </div>
+    </section>
+
+    <!-- Closing Last-Chance CTA -->
+    <section class="final-cta">
+      <h2>
+        <span data-lang="ko">서랍 속 태블릿을 꺼내 14일 동안 먼저 써보세요.</span>
+        <span data-lang="en">Pull that old tablet out of the drawer and try it free for 14 days.</span>
+      </h2>
+      <p>
+        <span data-lang="ko">카드 등록 없이 오늘 바로 테스트하고, 마음에 들면 $9 한 번으로 평생 소장하세요.</span>
+        <span data-lang="en">No card required. Pay $9 once if it earns a spot on your desk.</span>
+      </p>
+      <div class="final-cta-btns">
+        <a class="pill-btn is-primary" href="#download" style="min-height:48px;padding:0 22px;font-size:14.5px;">
+          <span data-lang="ko">↑ 내 OS용 무료 체험 받기</span>
+          <span data-lang="en">↑ Download Free Trial</span>
+        </a>
+        <a class="pill-btn is-buy" href="https://buy.polar.sh/polar_cl_4RoK3IJfQLdKre9rABz3C4BO05JrQEXybo1IT20G2Ax" target="_blank" rel="noopener" style="min-height:48px;padding:0 22px;font-size:14.5px;">
+          <span data-lang="ko">바로 $9 평생 구매 ↗</span>
+          <span data-lang="en">Buy Lifetime ($9) ↗</span>
+        </a>
       </div>
     </section>
 
@@ -623,12 +792,12 @@
         if (!tip) return;
         if (targetOs === "mac") {
           tip.innerHTML = lang === "en"
-            ? "<strong>Download started!</strong> Next steps on macOS:<ol><li>Open <strong>ReDeck-macOS.dmg</strong> and drag <strong>ReDeck.app</strong> to <strong>Applications</strong>.</li><li>If prompted on first launch, open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> once. <em>(KR/EN PDF manuals are inside the DMG!)</em></li></ol>"
-            : "<strong>다운로드가 시작되었습니다!</strong> 처음 실행 2단계:<ol><li><strong>ReDeck-macOS.dmg</strong>를 열고 <strong>ReDeck.app</strong>을 <strong>응용 프로그램</strong> 폴더로 드래그하세요.</li><li>보안 경고가 뜨면 <strong>시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기</strong>를 1회 눌러주세요. <em>(한/영 PDF 매뉴얼이 DMG 안에 함께 들어 있습니다!)</em></li></ol>";
+            ? "<strong>Download started.</strong> Two quick steps on macOS:<ol><li>Open <strong>ReDeck-macOS.dmg</strong> and drag <strong>ReDeck.app</strong> to <strong>Applications</strong>.</li><li>If prompted on first launch, open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> once. <em>(KR/EN PDF manuals are inside the DMG.)</em></li></ol>"
+            : "<strong>다운로드가 시작되었습니다.</strong> 처음 실행 2단계:<ol><li><strong>ReDeck-macOS.dmg</strong>를 열고 <strong>ReDeck.app</strong>을 <strong>응용 프로그램</strong> 폴더로 드래그하세요.</li><li>보안 경고가 뜨면 <strong>시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기</strong>를 1회 눌러주세요. <em>(한/영 PDF 매뉴얼이 DMG 안에 함께 들어 있습니다.)</em></li></ol>";
         } else {
           tip.innerHTML = lang === "en"
-            ? "<strong>Download started!</strong> Next steps on Windows:<ol><li>Run <strong>ReDeck-Windows-Setup.exe</strong> — if SmartScreen appears, click <strong>More info → Run anyway</strong>.</li><li>Allow <strong>ReDeck</strong> on <strong>Private networks</strong> in Windows Firewall. <em>(KR/EN PDF manuals install automatically!)</em></li></ol>"
-            : "<strong>다운로드가 시작되었습니다!</strong> 처음 실행 2단계:<ol><li><strong>ReDeck-Windows-Setup.exe</strong> 실행 → SmartScreen 안내가 뜨면 <strong>추가 정보 → 실행</strong> 클릭.</li><li>방화벽 팝업에서 <strong>개인 네트워크 허용</strong>을 체크하세요. <em>(한/영 PDF 매뉴얼이 시작 메뉴에 함께 설치됩니다!)</em></li></ol>";
+            ? "<strong>Download started.</strong> Two quick steps on Windows:<ol><li>Run <strong>ReDeck-Windows-Setup.exe</strong> — if SmartScreen appears, click <strong>More info → Run anyway</strong>.</li><li>Allow <strong>ReDeck</strong> on <strong>Private networks</strong> in Windows Firewall. <em>(KR/EN PDF manuals install automatically.)</em></li></ol>"
+            : "<strong>다운로드가 시작되었습니다.</strong> 처음 실행 2단계:<ol><li><strong>ReDeck-Windows-Setup.exe</strong> 실행 → SmartScreen 안내가 뜨면 <strong>추가 정보 → 실행</strong> 클릭.</li><li>방화벽 팝업에서 <strong>개인 네트워크 허용</strong>을 체크하세요. <em>(한/영 PDF 매뉴얼이 시작 메뉴에 함께 설치됩니다.)</em></li></ol>";
         }
         tip.classList.add("is-open");
       }
@@ -646,35 +815,35 @@
         sw.innerHTML = "";
 
         if (os === "mac") {
-          tag.textContent = isEn ? "Detected macOS · Direct 1-Click Installer" : "macOS 감지됨 · 맥 전용 설치 파일 바로 받기";
-          row.innerHTML = '<a class="btn-dl-main" data-dl="mac" href="' + MAC_URL + '">' + APPLE_SVG + '<span>' + (isEn ? "Download for macOS (Manuals Included)" : "macOS 무료 다운로드 (매뉴얼 포함)") + '</span></a>';
+          tag.textContent = isEn ? "Detected macOS · Direct 1-click installer" : "macOS 감지됨 · 맥 전용 설치 파일 바로 받기";
+          row.innerHTML = '<a class="btn-dl-main" data-dl="mac" href="' + MAC_URL + '">' + APPLE_SVG + '<span>' + (isEn ? "Start 14-Day Free Trial (macOS)" : "14일 무료 체험 받기 (macOS)") + '</span></a>';
           cap.textContent = isEn
-            ? "Apple Silicon (M1–M4) · macOS 13+ · ReDeck.app + KR/EN PDF Manuals bundled · 24 MB"
-            : "Apple Silicon (M1~M4) 전용 · macOS 13+ · ReDeck.app + 한/영 PDF 매뉴얼 동봉 · 24MB";
+            ? "Apple Silicon (M1–M4) · macOS 13+ · Manuals bundled · No card required · 24 MB"
+            : "Apple Silicon (M1~M4) 전용 · macOS 13+ · 매뉴얼 포함 · 카드 등록 없음 · 24MB";
           sw.innerHTML =
             '<a data-dl="win" href="' + WIN_URL + '">' + (isEn ? "Windows Installer (.exe)" : "Windows용 받기 (.exe)") + '</a>' +
             '<a data-dl="win" href="' + WIN_PORTABLE_URL + '">' + (isEn ? "Windows Portable" : "Windows 포터블") + '</a>' +
             '<a href="' + ALL_RELEASES_URL + '" target="_blank" rel="noopener">' + (isEn ? "All files &amp; SHA-256 ↗" : "전체 파일 · 체크섬 ↗") + '</a>';
         } else if (os === "windows") {
-          tag.textContent = isEn ? "Detected Windows · Direct 1-Click Installer" : "Windows 감지됨 · 윈도우 전용 설치 파일 바로 받기";
-          row.innerHTML = '<a class="btn-dl-main is-win" data-dl="win" href="' + WIN_URL + '">' + WIN_SVG + '<span>' + (isEn ? "Download for Windows (Manuals Included)" : "Windows 무료 다운로드 (매뉴얼 포함)") + '</span></a>';
+          tag.textContent = isEn ? "Detected Windows · Direct 1-click installer" : "Windows 감지됨 · 윈도우 전용 설치 파일 바로 받기";
+          row.innerHTML = '<a class="btn-dl-main is-win" data-dl="win" href="' + WIN_URL + '">' + WIN_SVG + '<span>' + (isEn ? "Start 14-Day Free Trial (Windows)" : "14일 무료 체험 받기 (Windows)") + '</span></a>';
           cap.textContent = isEn
-            ? "Windows 10 / 11 (64-bit) · Setup + KR/EN PDF & HTML Manuals included · 11 MB"
-            : "Windows 10 / 11 (64-bit) · 설치 시 한/영 PDF·HTML 매뉴얼 자동 포함 · 11MB";
+            ? "Windows 10 / 11 (64-bit) · Manuals bundled · No card required · 11 MB"
+            : "Windows 10 / 11 (64-bit) · 매뉴얼 포함 · 카드 등록 없음 · 11MB";
           sw.innerHTML =
             '<a data-dl="mac" href="' + MAC_URL + '">' + (isEn ? "macOS Installer (.dmg)" : "macOS용 받기 (.dmg)") + '</a>' +
             '<a data-dl="win" href="' + WIN_PORTABLE_URL + '">' + (isEn ? "Portable (.exe)" : "무설치 포터블 (.exe)") + '</a>' +
             '<a href="' + ALL_RELEASES_URL + '" target="_blank" rel="noopener">' + (isEn ? "All files &amp; SHA-256 ↗" : "전체 파일 · 체크섬 ↗") + '</a>';
         } else if (os === "mobile") {
-          tag.textContent = isEn ? "Mobile / Tablet Detected" : "모바일 / 태블릿 접속 감지됨";
+          tag.textContent = isEn ? "Mobile / Tablet detected" : "모바일 / 태블릿 접속 감지됨";
           mob.style.display = "block";
           mob.innerHTML = isEn
-            ? "No app needed on your tablet/phone! Open this link on your <strong>Mac or Windows computer</strong> first, then scan the QR code."
-            : "태블릿·폰에는 앱을 설치하지 않아도 됩니다! 먼저 <strong>Mac 또는 Windows 컴퓨터</strong>에서 아래 주소를 열어 설치한 뒤 QR 코드를 찍어주세요.";
+            ? "Nothing to install on this device. Send this link to your <strong>Mac or Windows computer</strong> first, then scan the QR code."
+            : "태블릿·폰에는 앱을 설치하지 않아도 됩니다. 먼저 <strong>Mac 또는 Windows 컴퓨터</strong>에서 열어 설치한 뒤 QR을 찍으세요.";
           row.innerHTML =
-            '<button type="button" class="btn-dl-main" id="btn-copy-site">' + (isEn ? "Copy Download Link for Computer" : "컴퓨터용 다운로드 링크 복사") + '</button>';
+            '<button type="button" class="btn-dl-main" id="btn-copy-site">' + (isEn ? "Send Link to Computer" : "내 컴퓨터로 링크 보내기") + '</button>';
           cap.textContent = isEn
-            ? "Supports iPad / iPhone (iOS 14+) and Galaxy Tab / Android (Android 9+)"
+            ? "Works with iPad / iPhone (iOS 14+) and Galaxy Tab / Android (Android 9+)"
             : "iPad · iPhone (iOS 14+) 및 갤럭시탭 · 안드로이드 (Android 9+) 전체 지원";
           sw.innerHTML =
             '<a data-dl="mac" href="' + MAC_URL + '">macOS (.dmg)</a>' +
@@ -684,25 +853,30 @@
           if (cbtn) {
             cbtn.addEventListener("click", function () {
               var url = "https://okdante.github.io/redeck/";
-              if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(url).then(function () {
-                  cbtn.textContent = isEn ? "Copied! Send to your computer ✓" : "복사됨! 컴퓨터로 보내 열어주세요 ✓";
-                }).catch(function () {
+              var fallbackCopy = function () {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                  navigator.clipboard.writeText(url).then(function () {
+                    cbtn.textContent = isEn ? "Copied. Open on your computer ✓" : "링크 복사됨. 컴퓨터에서 열어주세요 ✓";
+                  }).catch(function () { cbtn.textContent = url; });
+                } else {
                   cbtn.textContent = url;
-                });
+                }
+              };
+              if (navigator.share) {
+                navigator.share({ title: "ReDeck", text: isEn ? "Open on your Mac or Windows PC to install ReDeck" : "Mac 또는 Windows 컴퓨터에서 열어 ReDeck을 설치하세요", url: url }).catch(fallbackCopy);
               } else {
-                cbtn.textContent = url;
+                fallbackCopy();
               }
             });
           }
         } else {
-          tag.textContent = isEn ? "Choose Your Computer OS" : "사용 중인 컴퓨터 OS를 선택하세요";
+          tag.textContent = isEn ? "Choose your computer OS" : "사용 중인 컴퓨터 OS를 선택하세요";
           row.innerHTML =
-            '<a class="btn-dl-main" data-dl="mac" href="' + MAC_URL + '">' + APPLE_SVG + '<span>' + (isEn ? "macOS (.dmg)" : "macOS 다운로드 (.dmg)") + '</span></a>' +
-            '<a class="btn-dl-secondary" data-dl="win" href="' + WIN_URL + '">' + WIN_SVG + '<span>' + (isEn ? "Windows (.exe)" : "Windows 다운로드 (.exe)") + '</span></a>';
+            '<a class="btn-dl-main" data-dl="mac" href="' + MAC_URL + '">' + APPLE_SVG + '<span>' + (isEn ? "Free Trial · macOS (.dmg)" : "무료 체험 · macOS (.dmg)") + '</span></a>' +
+            '<a class="btn-dl-secondary" data-dl="win" href="' + WIN_URL + '">' + WIN_SVG + '<span>' + (isEn ? "Free Trial · Windows (.exe)" : "무료 체험 · Windows (.exe)") + '</span></a>';
           cap.textContent = isEn
-            ? "Each installer bundles the app + full KR/EN PDF manuals · 14-day free trial"
-            : "각 설치 파일에 앱과 한/영 PDF 매뉴얼이 모두 포함됩니다 · 14일 무료 체험";
+            ? "Each installer includes the app + full KR/EN PDF manuals · No card required"
+            : "각 설치 파일에 앱과 한/영 PDF 매뉴얼이 모두 포함됩니다 · 카드 등록 없음";
           sw.innerHTML =
             '<a data-dl="win" href="' + WIN_PORTABLE_URL + '">' + (isEn ? "Windows Portable (.exe)" : "Windows 포터블 (.exe)") + '</a>' +
             '<a href="' + ALL_RELEASES_URL + '" target="_blank" rel="noopener">' + (isEn ? "All files &amp; SHA-256 ↗" : "전체 파일 · 체크섬 ↗") + '</a>';
